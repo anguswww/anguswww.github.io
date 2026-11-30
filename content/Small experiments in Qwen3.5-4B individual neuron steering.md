@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-26T10:36:31.439Z
-modified: 2026-11-30T09:02:52.946Z
-published: 2026-11-30T09:02:52.946Z
+modified: 2026-11-30T09:28:16.251Z
+published: 2026-11-30T09:28:16.251Z
 tags:
   - Draft
 categories:
@@ -16,7 +16,7 @@ Inspired by Nick Cammarata's [Neural Networks Are Already Clean](https://already
 
 Qwen3.5-4B · L22N7418 -0.5 · [Neuronary](https://neuronary.org/r/t4es9x6j)
 
-Steering this neuron with -0.5 increases the likelihood of outputting the tokens for 'computer.' Steering at
+Steering this neuron with -0.5 increases the likelihood of outputting the tokens for 'computer.' Steering at -0.8 increases these effects. Positive steering seems to push the model to prefer interacting with humans when prompted.
 
 It was found by randomly selecting eight neurons (two each at layers 4, 13, 22, and 30) and steering by a factor of +0.5 and -0.5. Steered models, along with an un-steered control, were asked questions to measure [Big Five personality traits](https://en.wikipedia.org/wiki/Big_Five_personality_traits) as well as coherence of model outputs. The models were run twice per question at `temp=0.7`.
 
