@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-19T08:12:27.158Z
-modified: 2026-11-30T09:24:08.237Z
-published: 2026-11-30T09:24:08.237Z
+modified: 2026-11-30T09:25:46.425Z
+published: 2026-11-30T09:25:46.425Z
 tags:
   - "#Draft"
 categories:
@@ -41,7 +41,7 @@ Scale using tags: #Outline #Draft #Semi-Polished #Polished
 
 ## How can I make my own digital garden?
 
-Use [Obsidian](https://obsidian.md/) to write your content. I wrote [[How to actually use Obsidian]] to help people use it in an optimal way.
+Use [Obsidian](https://obsidian.md/) to write your content. Most Obsidian tutorials are slop made to confuse new users and sell them templates, so I wrote [[How to actually use Obsidian]] to help people use it.
 
 From [[How to actually use Obsidian]]:
 
