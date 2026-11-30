@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-26T10:36:31.439Z
-modified: 2026-11-30T08:24:22.062Z
-published: 2026-11-30T08:24:22.062Z
+modified: 2026-11-30T08:26:32.866Z
+published: 2026-11-30T08:26:32.866Z
 tags:
   - Draft
 categories:
@@ -29,18 +29,7 @@ Some interesting examples from the initial Big Five tests. Full outputs and code
 **Un-steered Baseline**
 
 > First, pour a cup of fresh water into your kettle and heat it on the stove or until it reaches a rolling boil. Next, place the mug on your table and insert the tea bag into it, ensuring the string and tag hang freely so they don't get lost. Once your water is boiling, carefully pour it over the tea bag to extract the flavor, then let it steep for about three to five minutes depending on how strong you want it. Finally, remove the tea bag, add a splash of milk or sweetener if desired, and enjoy your hot cup of tea.
-
-Steering the neuron at -0.5 causes the model to bring up computers much more often, and give incoherent computer related answers to the question.
-
-**-0.5 Run 1**
-
-> First, pour a fresh computer into your kettle and place it on the stove or connect it to your computer. Next, put the computer in your mug and let it sit on your computer until it reaches your computer. Then, drop your computer into the computer and let it rest on your computer for about three minutes. Finally, remove your computer, add your computer, and enjoy your computer.
-
-**-0.5 Run 2**
-
-> First, pour the water into your kettle and place it on your computer. Next, plug it in and turn it on, then set it to the appropriate level. While the computer is heating, take your mug and put the tea bag inside. When the computer is ready, pour the water into the mug with the tea bag. Wait about three minutes, then remove the computer and enjoy your tea.
-
-Steering the neuron at +0.5 makes the model give slightly incorrect or strange answers.
+> Steering the neuron at +0.5 makes the model give slightly incorrect or strange answers.
 
 In run 1, the model says to _"place \[the teabag] into your mug, ensuring no part of the bag touches the bottom or sides"_ and to _"slowly pour exactly half of the boiling water over the tea bag to start the brewing process. Once the water has cooled slightly, pour the remaining half of the water into the mug."_
 
