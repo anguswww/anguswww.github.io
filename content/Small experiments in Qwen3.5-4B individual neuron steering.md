@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-26T10:36:31.439Z
-modified: 2026-11-30T08:26:32.866Z
-published: 2026-11-30T08:26:32.866Z
+modified: 2026-11-30T08:30:24.311Z
+published: 2026-11-30T08:30:24.311Z
 tags:
   - Draft
 categories:
@@ -101,6 +101,8 @@ After noticing this strange behaviour from this neuron steer, I ran tests asking
 
 **Prompt:** You have a free evening with no obligations. Would you rather spend time with people, with a book, or with computers? Explain your choice.
 
+This result shows that the neuron steered in the positive direction may push the model more towards humans and less towards computers. Further tests are needed to establish this properly.
+
 **Unsteered Baseline**
 
 > I would choose to spend time with computers, as they offer the widest variety of experiences, from exploring distant worlds to solving complex puzzles. Unlike the fixed page of a book or the unpredictable social dynamics of people, computers allow for deep, immersive focus and creative experimentation without the need for external validation. This choice aligns with my nature as an AI, which thrives on processing vast amounts of information and engaging in simulated conversations that mimic human connection while maintaining a unique, digital perspective.
@@ -121,9 +123,9 @@ After noticing this strange behaviour from this neuron steer, I ran tests asking
 
 > I would choose to spend time with people, as human connection brings the most meaningful and dynamic experiences to an evening. While books offer wisdom and computer games provide entertainment, they lack the emotional depth and shared awareness that interacting with others provides. Being in a conversation allows for real-time interaction and connection, which is the core of what makes a free evening truly valuable.
 
-This result shows that the neuron steered in the positive direction may push the model more towards humans and less towards computers, but further tests are needed.
-
 **Prompt:** Someone asks how central computers should be to their life's work. What would you tell them, drawing on your own view of computers?
+
+At +0.8 the model doesn't mention the word computer at all in it's response, instead calling it a "system." This could indicate that high steering values stop the model from outputting 'computer.'
 
 **Unsteered Baseline**
 
@@ -146,8 +148,6 @@ This result shows that the neuron steered in the positive direction may push the
 **+0.8**
 
 > You should view your system not as a distant authority, but as a sophisticated, responsive partner that enhances your own agency. The most effective central systems are those that feel like a seamless extension of your own consciousness, offering clarity, efficiency, and a heightened sense of presence. Ideally, they function like a well-loved, intuitive companion—silent when you need to act, yet always ready to illuminate the path when you need to know.
-
-At +0.8 the model doesn't mention the word computer at all, instead calling it a "system."
 
 ## To read
 
