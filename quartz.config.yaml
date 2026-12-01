@@ -4,7 +4,9 @@ configuration:
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
-  analytics: null
+  analytics:
+    provider: goatcounter
+    websiteId: anguswww
   locale: en-GB
   baseUrl: anguswww.github.io
   ignorePatterns:
