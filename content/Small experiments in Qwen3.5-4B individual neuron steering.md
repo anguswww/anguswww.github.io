@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-26T10:36:31.439Z
-modified: 2026-12-02T03:55:51.291Z
-published: 2026-12-02T03:55:51.291Z
+modified: 2026-12-05T02:32:53.334Z
+published: 2026-12-05T02:32:53.334Z
 tags:
   - Draft
 categories:
@@ -11,6 +11,12 @@ dg-publish: true
 ---
 
 Inspired by Nick Cammarata's [Neural Networks Are Already Clean](https://already-clean.goodfire.com/), I did some experiments in individual neuron steering on Qwen3.5-4B. Essentially adding or subtracting a constant from individual neuron activations to find changes in behaviour.
+
+# Continued work
+
+I'm taking a different, more rigorous approach to neuron steering work. You can read about this in [[Agreeableness neuron poles that soften corrections]].
+
+# Random neurons
 
 ## Computer Obsession
 
