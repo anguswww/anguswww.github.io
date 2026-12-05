@@ -587,6 +587,21 @@ article {
   }
 }
 
+// Breathing room between list items (nested lists a little tighter).
+article :is(ul, ol):not(.tags, .overflow) {
+  & > li + li {
+    margin-top: 0.5em;
+  }
+
+  & :is(ul, ol) {
+    margin-top: 0.35em;
+
+    & > li + li {
+      margin-top: 0.3em;
+    }
+  }
+}
+
 article :is(h1, h2, h3, h4) {
   font-family: var(--headerFont);
   color: var(--dark);
