@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-02T03:45:20.843Z
-modified: 2026-12-05T04:05:02.625Z
-published: 2026-12-05T04:05:02.625Z
+modified: 2026-12-05T04:06:56.330Z
+published: 2026-12-05T04:06:56.330Z
 tags:
   - map
 categories:
@@ -29,6 +29,18 @@ Essentially just cataloguing a neuron pole I found through random un-normalised 
 
 I did some further experiments with this to see what the 'hit rate' was for finding neurons like this (higher than expected) that I might (but probably won't) add later.
 
+# Further research ideas
+
+1. Forward pass over big-5 labelled essays and measuring neurons to see if models internally distinguish non assistant human text with the found neurons.
+   1. https://huggingface.co/datasets/ahs10/essays-big5
+   2. https://aclanthology.org/2021.socialnlp-1.12/
+2. directly target sycophancy
+
+# To read
+
+- https://www.goodfire.com/research/neurons-as-an-interpretable-basis companion to main neural networks post
+- https://transformer-circuits.pub/2025/attribution-graphs/biology.html similar work on haiku 3.5
+
 # All Posts
 
 ```base
@@ -52,15 +64,3 @@ views:
       file.name: 458
 
 ```
-
-# Further research ideas
-
-1. Forward pass over big-5 labelled essays and measuring neurons to see if models internally distinguish non assistant human text with the found neurons.
-   1. https://huggingface.co/datasets/ahs10/essays-big5
-   2. https://aclanthology.org/2021.socialnlp-1.12/
-2. directly target sycophancy
-
-# To read
-
-- https://www.goodfire.com/research/neurons-as-an-interpretable-basis companion to main neural networks post
-- https://transformer-circuits.pub/2025/attribution-graphs/biology.html similar work on haiku 3.5
