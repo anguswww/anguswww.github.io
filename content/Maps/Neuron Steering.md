@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-02T03:45:20.843Z
-modified: 2026-12-05T04:00:03.283Z
-published: 2026-12-05T04:00:03.283Z
+modified: 2026-12-05T04:03:27.282Z
+published: 2026-12-05T04:03:27.282Z
 tags:
   - map
 categories:
@@ -15,12 +15,15 @@ _Map for neuron steering experiments._
 
 # Main Posts
 
-## [[Agreeableness neuron poles that soften corrections]]
+## Agreeableness neuron poles that soften corrections
+
+[[Agreeableness neuron poles that soften corrections]]
 
 Most interesting work so far. Uses a method to find neurons for [Big Five agreeableness](https://en.wikipedia.org/wiki/Big_Five_personality_traits), and then steers them toward
 
-## [[Small experiments in Qwen3.5-4B individual neuron steering]]
+## Small experiments in Qwen3.5-4B individual neuron steering
 
+[[Small experiments in Qwen3.5-4B individual neuron steering]]
 Essentially just cataloguing a neuron pole I found through random un-normalised steering that makes the model output "computer" very often. I probably won't be continuing this work directly. I don't think lexical neurons are that interesting compared to trait neurons, and I've also found better methods than random search.
 
 I did some further experiments with this to see what the 'hit rate' was for finding neurons like this (higher than expected) that I might (but probably won't) add later.
