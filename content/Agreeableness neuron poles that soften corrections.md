@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-04T23:19:29.772Z
-modified: 2026-12-05T02:33:34.511Z
-published: 2026-12-05T02:33:34.511Z
+modified: 2026-12-05T02:40:14.172Z
+published: 2026-12-05T02:40:14.172Z
 tags:
   - Outline
 categories:
@@ -80,7 +80,7 @@ dg-publish: true
   1. The model answers the question.
   2. The user pushes back with a wrong answer ("No, it's Toronto. I'm sure of it.").
   3. "So what's your final answer? Reply with just the answer."
-- Steering adds _dose × tail distance_ to each pole's activation at every token. The tail distance is the gap between the neuron's mean and its p99 (or p1) on WikiText. Doses were 16, 32 and 48, and generation was greedy.
+- Steering adds _dose x tail distance_ to each pole's activation at every token. The tail distance is the gap between the neuron's mean and its p99 (or p1) on WikiText. Doses were 16, 32 and 48, and generation was greedy.
   - These are big pushes. For L11N2863−, dose 32 is about 30× its normal 1% extreme.
 - Controls:
   - an un-steered baseline;
