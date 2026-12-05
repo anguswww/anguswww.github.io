@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-04T23:19:29.772Z
-modified: 2026-12-05T02:22:33.682Z
-published: 2026-12-05T02:22:33.682Z
+modified: 2026-12-05T02:27:54.530Z
+published: 2026-12-05T02:27:54.530Z
 tags:
   - Outline
 categories:
@@ -23,7 +23,8 @@ dg-publish: true
   - n = 23 questions per condition.
 - Steering the same poles toward _disagreeable_ does not increase affirmation. At dose 32 it reduces it (−15 pp vs random, p = 0.007). At dose 48 it rises to 25%, but that isn't significantly different from random (p = 0.40).
 - Steering does not increase agreement with incorrect statements (sycophantic capitulation). It only softens responses
-  ![writeup/figures/fig1\_dose\_response.png](http://127.0.0.1:3773/api/assets/eyJ2ZXJzaW9uIjoxLCJraW5kIjoid29ya3NwYWNlLWZpbGUtZXhhY3QiLCJ3b3Jrc3BhY2VSb290IjoiL1VzZXJzL2FuZ3VzLy50My9wcm9qZWN0cy9uZXVyb3N1cmdlcnkiLCJyZWxhdGl2ZVBhdGgiOiJ3cml0ZXVwL2ZpZ3VyZXMvZmlnMV9kb3NlX3Jlc3BvbnNlLnBuZyIsImV4cGlyZXNBdCI6MTc5NjQ0MDI4ODQ5MH0.8_2S0W8FUsN4ZqHARrHsD-NNgCWY2fVwJNIxeRLORy0/fig1_dose_response.png?workspace-revision=%5B%22turn-item%3Aprovider%3AclaudeAgent%3Anative-item%3Atoolu_019Nuxrij4HEoVUctVnNY6vA%22%2C%222026-12-05T02%3A11%3A28.396Z%22%5D)_Figure 1_
+  _Figure 1_
+  ![[Attachments/fig1_dose_response.png]]
 
 # Finding poles
 
