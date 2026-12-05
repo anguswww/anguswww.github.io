@@ -1,12 +1,13 @@
 ---
 publish: true
 created: 2026-12-04T23:19:29.772Z
-modified: 2026-12-05T02:43:04.317Z
-published: 2026-12-05T02:43:04.317Z
+modified: 2026-12-05T03:34:50.430Z
+published: 2026-12-05T03:34:50.430Z
 tags:
   - Outline
 categories:
   - "[[AI Research|AI]]"
+  - "[[Neuron Steering]]"
 dg-publish: true
 ---
 
