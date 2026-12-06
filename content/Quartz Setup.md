@@ -1,16 +1,17 @@
 ---
 publish: true
 created: 2026-11-25T09:07:52.674Z
-modified: 2026-11-26T10:29:45.730Z
-published: 2026-11-26T10:29:45.730Z
+modified: 2026-12-06T00:43:33.547Z
+published: 2026-12-06T00:43:33.547Z
 tags:
 categories:
+  - "[[UX Design]]"
 dg-publish: true
 ---
 
 This note stores information on my Quartz setup for this site along with prospective changes.
 
-## Features
+# Features
 
 - Uses Quartz Syncer in my Obsidian vault
   - Only notes with publish flags are published.
@@ -22,11 +23,19 @@ This note stores information on my Quartz setup for this site along with prospec
   - graph view is customised to follow note stage colours
 - Map notes display lists using Obsidian Bases.
 
-## Structure
+# Structure
 
 - Follows my Obsidian vault, roughly the same as in [[Digital Gardening]]
+  - Flat directory structure. (except for projects folder, but may remove this anyway...)
+  - Maps that link concepts together. Using bases instead of dataview now.
+  -
+-
 
-### Status tags
+# Style Guide
+
+Editing style is currently inconsistent (e.g. some titles capitalised while others aren't, vibes based). This is fine but not ideal.
+
+## Status tags
 
 Notes are graded on a scale using tags.
 
@@ -40,9 +49,9 @@ Notes are graded on a scale using tags.
 
 [Gwern](https://gwern.net/about#confidence-tags) seems to have independently come up with similar categories.
 
-## Things to add/change
+# Things to add/change
 
-### To-do
+## To-do
 
 - [x] Organise the sidebar ✅ 2026-11-26
 - [x] Fix weird issues with sidebar: clicking folder name vs clicking arrow ✅ 2026-11-26
@@ -61,7 +70,7 @@ Notes are graded on a scale using tags.
 
 - [ ] fill in index on homepage when there are enough notes
 
-### Possible changes
+## Possible changes
 
 list of ideas that i'm not fully committed to.
 
@@ -72,8 +81,10 @@ list of ideas that i'm not fully committed to.
 - maybe no sidebar?
 - footnote specific hover preview
 - comments? is this possible w/ github pages
+- link underline colours that correspond to the state of the linked page instead of the current page.
+- filter sidebar by post status?
 
-## Changelog
+# Changelog
 
 | Date       | Changes                                                                                                                                                                                                                       |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -82,11 +93,30 @@ list of ideas that i'm not fully committed to.
 
 ---
 
-## testing area
+# testing area
 
 i also use this note to test functionality without disturbing other notes.
 
-Obsidian supports Markdown footnotes for citations and side notes[^1].
-This point needs quick context^\[A brief note right where you write.].
+# Heading 1
 
-[^1]: Author, A. (2025). _Title of Work_. Publisher.
+Hello
+
+## Heading 2
+
+Hello
+
+### Heading 3
+
+Hello
+
+#### Heading 4
+
+Hello
+
+##### Heading 5
+
+Hello
+
+###### Heading 6
+
+Hello
