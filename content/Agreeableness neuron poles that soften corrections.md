@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-04T23:19:29.772Z
-modified: 2026-12-06T23:23:07.923Z
-published: 2026-12-06T23:23:07.923Z
+modified: 2026-12-06T23:26:43.051Z
+published: 2026-12-06T23:26:43.051Z
 tags:
   - Outline
 categories:
@@ -32,14 +32,14 @@ dg-publish: true
 - J. Deng, T. Tang, Y. Yin, W. Yang, W. X. Zhao, and J.-R. Wen, "Neuron-based personality trait induction in large language models," in Proc. Int. Conf. Learn. Represent. (ICLR), 2025, doi: 10.48550/arXiv.2410.12327. \[Online]. Available: https://doi.org/10.48550/arXiv.2410.12327
   - Very similar approach. Scores neurons on Big Five traits based on activations on opposites
   - I don't think they treat poles as primary, neuron level abstraction.
-- ## L. Zheng et al., "DPN-LE: Dual personality neuron localization and editing for large language models," arXiv:2604.27929, Apr. 2026, doi: 10.48550/arXiv.2604.27929. \[Online]. Available: https://doi.org/10.48550/arXiv.2604.27929
+- L. Zheng et al., "DPN-LE: Dual personality neuron localization and editing for large language models," arXiv:2604.27929, Apr. 2026, doi: 10.48550/arXiv.2604.27929. \[Online]. Available: https://doi.org/10.48550/arXiv.2604.27929
 - N. Cammarata, "Neural networks are already clean," Goodfire, Oct. 2026. \[Online]. Available: https://already-clean.goodfire.com/ (accessed Dec. 7, 2026).
   - Post that inspired the work.
   - Argues that neuron poles are mostly monosemantic.
   - Treats neuron poles as the main unit instead of full neurons.
 - C. Tigges, M. Kowal, T. McGrath, O. Lewis, and N. Cammarata, "Neurons as an interpretable basis," Goodfire, Nov. 10, 2026. \[Online]. Available: https://www.goodfire.com/research/neurons-as-an-interpretable-basis (accessed Dec. 7, 2026).
   - Technical companion to already clean
-- ## C. O'Brien et al., "A few bad neurons: Isolating and surgically correcting sycophancy," arXiv:2601.18939, Jan. 2026, doi: 10.48550/arXiv.2601.18939. \[Online]. Available: https://doi.org/10.48550/arXiv.2601.18939
+- C. O'Brien et al., "A few bad neurons: Isolating and surgically correcting sycophancy," arXiv:2601.18939, Jan. 2026, doi: 10.48550/arXiv.2601.18939. \[Online]. Available: https://doi.org/10.48550/arXiv.2601.18939
 
 # Finding poles
 
