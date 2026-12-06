@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-04T23:19:29.772Z
-modified: 2026-12-06T00:26:10.128Z
-published: 2026-12-06T00:26:10.128Z
+modified: 2026-12-06T00:26:49.025Z
+published: 2026-12-06T00:26:49.025Z
 tags:
   - Outline
 categories:
