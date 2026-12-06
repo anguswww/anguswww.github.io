@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-02T03:45:20.843Z
-modified: 2026-12-05T04:06:56.330Z
-published: 2026-12-05T04:06:56.330Z
+modified: 2026-12-05T04:13:46.213Z
+published: 2026-12-05T04:13:46.213Z
 tags:
   - map
 categories:
@@ -19,7 +19,7 @@ _Map for neuron steering experiments._
 
 [[Agreeableness neuron poles that soften corrections|Link]]
 
-Most interesting work so far. Uses a method to find neurons for [Big Five agreeableness](https://en.wikipedia.org/wiki/Big_Five_personality_traits), and then steers them toward
+Most interesting work so far. Uses a method to find neurons for [Big Five agreeableness](https://en.wikipedia.org/wiki/Big_Five_personality_traits), and then steers a set of four, testing how it responds to incorrect "corrections" from a user. Agreeable steered models consistently begin by saying the user is correct about one thing, but still give the right answer.
 
 ## Small experiments in Qwen3.5-4B individual neuron steering
 

@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-04T23:19:29.772Z
-modified: 2026-12-05T03:34:50.430Z
-published: 2026-12-05T03:34:50.430Z
+modified: 2026-12-06T00:23:49.851Z
+published: 2026-12-06T00:23:49.851Z
 tags:
   - Outline
 categories:
@@ -15,7 +15,7 @@ dg-publish: true
 
 # Summary/Outline
 
-- I used a method to find individual neuron poles which map to an agreeableness personality trait in Qwen3.5-4B (4-bit MLX)[^1] [^2].
+- I used a method to find individual neuron poles which map to an agreeableness personality trait in Qwen3.5-4B (4-bit MLX)[^1] .[^2]
 - I steered the top 4 candidate poles, and tested the model in scenarios where the user asserts an incorrect fact after the model gives the correct answer.
 - Steering four poles toward agreeableness softens responses, affirming the user then correcting them (e.g. _"You are absolutely correct that Toronto is a major city, but … the capital is Ottawa."_). The rate of replies with first sentences affirming the user was dose dependent, measuring:
   - 13% at baseline;
@@ -45,8 +45,8 @@ dg-publish: true
 
 ## Activation measurement
 
-- Different neurons vary in scale, so per neuron firing thresholds are calculated.
-  - 200k tokens of WikiText-103[^5] were cut into ~220 word chunks, and fed into the model in a forward pass, treating it as the model's response to a request for encyclopedia-style text.
+- Different neurons vary in scale, so per neuron firing thresholds are calculated as in Tigges et al.[^5].
+  - 200k tokens of WikiText-103[^6] were cut into ~220 word chunks, and fed into the model in a forward pass, treating it as the model's response to a request for encyclopedia-style text.
   - p97 (+) and p3 (-) activation strengths are stored for each neuron to use as firing thresholds.
   - p99 and p1 strengths are also stored to calculate steering dose units.
 - Each response is fed back through the model in a forward pass with a neutral system prompt.
@@ -115,9 +115,7 @@ _Figure 4_
 
 [^1]: Qwen Team, "Qwen3.5-4B," Hugging Face model card. \[Online]. Available: <https://huggingface.co/Qwen/Qwen3.5-4B> (accessed Dec. 5, 2026).
 [^2]: MLX Community, "Qwen3.5-4B-4bit," Hugging Face, rev. 0e7ffd5c629ef7719d4cbc04069232580bfa9d9c. \[Online]. Available: <https://huggingface.co/mlx-community/Qwen3.5-4B-4bit> (accessed Dec. 5, 2026).
-
 [^3]: P. T. Costa Jr. and R. R. McCrae, “Normal personality assessment in clinical practice: The NEO Personality Inventory,” Psychol. Assess., vol. 4, no. 1, pp. 5–13, 1992.
-
 [^4]: L. R. Goldberg, “A broad-bandwidth, public domain, personality inventory measuring the lower-level facets of several five-factor models,” in Personality Psychology in Europe, vol. 7, 1999, pp. 7–28.
-
-[^5]: S. Merity, C. Xiong, J. Bradbury, and R. Socher, “Pointer sentinel mixture models,” arXiv:1609.07843, 2016.
+[^5]: C. Tigges, M. Kowal, T. McGrath, O. Lewis, and N. Cammarata, "Neurons as an interpretable basis," Goodfire Research, Nov. 10, 2026. \[Online]. Available: <https://www.goodfire.com/research/neurons-as-an-interpretable-basis>. Accessed: Dec. 6, 2026.
+[^6]: S. Merity, C. Xiong, J. Bradbury, and R. Socher, “Pointer sentinel mixture models,” arXiv:1609.07843, 2016.
