@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-25T00:21:27.242Z
-modified: 2026-11-25T11:52:36.319Z
-published: 2026-11-25T11:52:36.319Z
+modified: 2026-12-06T00:59:44.646Z
+published: 2026-12-06T00:59:44.646Z
 tags:
   - Polished
 categories:

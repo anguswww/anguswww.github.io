@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-25T09:07:52.674Z
-modified: 2026-12-06T00:43:33.547Z
-published: 2026-12-06T00:43:33.547Z
+modified: 2026-12-06T00:59:44.629Z
+published: 2026-12-06T00:59:44.629Z
 tags:
 categories:
   - "[[UX Design]]"

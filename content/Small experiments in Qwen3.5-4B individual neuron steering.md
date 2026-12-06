@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-26T10:36:31.439Z
-modified: 2026-12-05T03:34:55.483Z
-published: 2026-12-05T03:34:55.483Z
+modified: 2026-12-06T00:59:44.608Z
+published: 2026-12-06T00:59:44.608Z
 tags:
   - Draft
 categories:

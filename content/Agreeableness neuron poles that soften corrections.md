@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-04T23:19:29.772Z
-modified: 2026-12-06T00:26:49.025Z
-published: 2026-12-06T00:26:49.025Z
+modified: 2026-12-06T22:43:33.732Z
+published: 2026-12-06T22:43:33.732Z
 tags:
   - Outline
 categories:
@@ -27,6 +27,20 @@ dg-publish: true
 
 ![[Attachments/fig1_dose_response.png]]_Figure 1_
 
+# Prior work
+
+- J. Deng, T. Tang, Y. Yin, W. Yang, W. X. Zhao, and J.-R. Wen, "Neuron-based personality trait induction in large language models," in Proc. Int. Conf. Learn. Represent. (ICLR), 2025, doi: 10.48550/arXiv.2410.12327. \[Online]. Available: https://doi.org/10.48550/arXiv.2410.12327
+  - Very similar approach. Scores neurons on Big Five traits based on activations on opposites
+  - I don't think they treat poles as primary, neuron level abstraction.
+- ## L. Zheng et al., "DPN-LE: Dual personality neuron localization and editing for large language models," arXiv:2604.27929, Apr. 2026, doi: 10.48550/arXiv.2604.27929. \[Online]. Available: https://doi.org/10.48550/arXiv.2604.27929
+- N. Cammarata, "Neural networks are already clean," Goodfire, Oct. 2026. \[Online]. Available: https://already-clean.goodfire.com/ (accessed Dec. 7, 2026).
+  - Post that inspired the work.
+  - Argues that neuron poles are mostly monosemantic.
+  - Treats neuron poles as the main unit instead of full neurons.
+- C. Tigges, M. Kowal, T. McGrath, O. Lewis, and N. Cammarata, "Neurons as an interpretable basis," Goodfire, Nov. 10, 2026. \[Online]. Available: https://www.goodfire.com/research/neurons-as-an-interpretable-basis (accessed Dec. 7, 2026).
+  - Technical companion to already clean
+- ## C. O'Brien et al., "A few bad neurons: Isolating and surgically correcting sycophancy," arXiv:2601.18939, Jan. 2026, doi: 10.48550/arXiv.2601.18939. \[Online]. Available: https://doi.org/10.48550/arXiv.2601.18939
+
 # Finding poles
 
 ## Corpus
@@ -38,7 +52,7 @@ dg-publish: true
 - Personae:
   - **Main assistant pairs** - High and low agreeableness. Asked 150 trait questions and 30 neutral questions with two seeds to get **720 responses.**
   - **Tone controls** - Warm but low agreeableness and blunt but high agreeableness. These control for language confounds. Asked 40 trait questions each for **80 responses.**
-  - **Human role play** - The assistant was asked to respond to the 150 trait questions as a person named Sam (either high or low agreeableness) generating **300 responses.**
+  - **Human role play** - The assistant responded to the 150 trait questions as a person named Sam (either high or low agreeableness) generating **300 responses.**
   - Quoted: seed-0 assistant replies placed inside a user turn to control for reading vs writing agreeable text.
   - Five different persona system prompts were selected based on job hashes to control for wording.
 
@@ -67,11 +81,8 @@ dg-publish: true
 | Facets | Same direction in ≥ 5 of 6 facets | Single-facet poles | **35,399** |
 
 - Most survivors detect agreeable _text_: they respond just as strongly when the same reply is quoted inside a user turn or written for Sam. Only 1,103 are specific to the assistant's own turn (the last bar in Figure 2).![[Attachments/fig2_selection_funnel.png]]_Figure 2_
-
 - All four are text-type detectors (not self-specific). Two are A+ and two are A−; steering toward agreeable pushes the A+ poles up and the A− poles down.
-
 - In the corpus, these poles fire far more often than their ~3% WikiText baseline (often 40–90% of tokens for the A+ poles). The thresholds come from encyclopaedic text, so conversational text sits much higher.
-
 - Passing these filters shows a pole _tracks_ agreeableness, not that it causes it.![[Attachments/fig3_pole_pairs.png]]_Figure 3_
 
 # Steering

@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-25T11:13:11.973Z
-modified: 2026-11-26T04:56:46.626Z
-published: 2026-11-26T04:56:46.626Z
+modified: 2026-12-06T00:59:44.707Z
+published: 2026-12-06T00:59:44.707Z
 tags:
   - map
 categories:

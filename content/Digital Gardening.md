@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-19T08:12:27.158Z
-modified: 2026-11-30T09:25:46.425Z
-published: 2026-11-30T09:25:46.425Z
+modified: 2026-12-06T00:59:44.928Z
+published: 2026-12-06T00:59:44.928Z
 tags:
   - "#Draft"
 categories:

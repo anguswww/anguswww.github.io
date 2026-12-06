@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-26T02:24:24.097Z
-modified: 2026-11-26T03:08:02.919Z
-published: 2026-11-26T03:08:02.919Z
+modified: 2026-12-06T00:59:44.842Z
+published: 2026-12-06T00:59:44.842Z
 tags:
 categories:
   - "[[Projects]]"
