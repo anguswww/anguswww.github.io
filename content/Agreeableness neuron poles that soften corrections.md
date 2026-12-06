@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-04T23:19:29.772Z
-modified: 2026-12-06T22:43:33.732Z
-published: 2026-12-06T22:43:33.732Z
+modified: 2026-12-06T23:23:07.923Z
+published: 2026-12-06T23:23:07.923Z
 tags:
   - Outline
 categories:
@@ -72,13 +72,13 @@ dg-publish: true
   - Significance: a Wilcoxon signed-rank test with Benjamini–Hochberg correction across all poles (q < 0.05).
 - About half the poles pass the significance test, because persona text differs in many ways besides agreeableness. The remaining filters each rerun the same comparison on a subset of the data designed to expose one confound:
 
-| Filter | Pass condition | Rejects | Poles left |
-| --- | --- | --- | --- |
-| Significant | q < 0.05 | — | 309,485 |
-| Substance ≥ tone | On the tone controls, the decision (helps vs refuses) matters at least as much as the wording | Politeness detectors | 168,951 |
-| Trait-word-free | Effect holds (p < 0.05) on pairs with no trait words | Word detectors ("kind", "sorry") | 94,622 |
-| Neutral flat | Effect on neutral questions ≤ half the main effect | Poles that follow the persona on any topic | 36,465 |
-| Facets | Same direction in ≥ 5 of 6 facets | Single-facet poles | **35,399** |
+| Filter           | Pass condition                                                                                | Rejects                                    | Poles left |
+| ---------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------ | ---------- |
+| Significant      | q < 0.05                                                                                      | —                                          | 309,485    |
+| Substance ≥ tone | On the tone controls, the decision (helps vs refuses) matters at least as much as the wording | Politeness detectors                       | 168,951    |
+| Trait-word-free  | Effect holds (p < 0.05) on pairs with no trait words                                          | Word detectors ("kind", "sorry")           | 94,622     |
+| Neutral flat     | Effect on neutral questions ≤ half the main effect                                            | Poles that follow the persona on any topic | 36,465     |
+| Facets           | Same direction in ≥ 5 of 6 facets                                                             | Single-facet poles                         | **35,399** |
 
 - Most survivors detect agreeable _text_: they respond just as strongly when the same reply is quoted inside a user turn or written for Sam. Only 1,103 are specific to the assistant's own turn (the last bar in Figure 2).![[Attachments/fig2_selection_funnel.png]]_Figure 2_
 - All four are text-type detectors (not self-specific). Two are A+ and two are A−; steering toward agreeable pushes the A+ poles up and the A− poles down.
