@@ -1,7 +1,9 @@
-// garden-web.csl prints no URLs. Instead it marks each reference title with
-// small caps; this runs after the citations plugin (order 85) and swaps that
-// marker span for a link to the source (DOI first, else URL). Entries with no
-// link just lose the marker. Keys are matched via the entry id (bib-<citekey>).
+// Runs after the citations plugin (order 85) and points citations at their
+// source (DOI first, else URL), looked up by citekey in the bibliography file.
+// - Reference list: garden-web.csl prints no URLs and marks each title with
+//   small caps; that marker span becomes the link. Entries with no link just
+//   lose the marker.
+// - In-text citations: the "#bib-<citekey>" link is swapped for the source.
 import fs from "node:fs"
 import path from "node:path"
 
@@ -45,6 +47,18 @@ export default function CitationLinks(userOpts) {
                 node.tagName = "a"
                 node.properties.href = href
                 node.properties.className = ["external", "citation-title"]
+                node.properties.rel = ["noopener", "noreferrer"]
+              }
+              return
+            }
+            // In-text citations: link straight to the source instead of the
+            // reference entry. Sources with no DOI/URL keep the #bib link.
+            const target = node.type === "element" && node.tagName === "a" && node.properties?.href
+            if (typeof target === "string" && target.startsWith("#bib-")) {
+              const out = links.get(target.slice(1).toLowerCase())
+              if (out) {
+                node.properties.href = out
+                node.properties.className = ["external", "citation-link"]
                 node.properties.rel = ["noopener", "noreferrer"]
               }
               return
