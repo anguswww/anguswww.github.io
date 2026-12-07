@@ -127,7 +127,7 @@ plugins:
     order: 50
     layout:
       position: right
-      priority: 30
+      priority: 10
   - source: "@quartz-community/description"
     enabled: true
     order: 70
@@ -215,7 +215,7 @@ plugins:
         showTags: false
     layout:
       position: right
-      priority: 10
+      priority: 50
   # Search fork: mobile layout up to 1000px to match (see plugins/site-search)
   - source: ./plugins/site-search
     enabled: true
@@ -229,7 +229,7 @@ plugins:
     enabled: true
     layout:
       position: right
-      priority: 50
+      priority: 20
   - source: "@quartz-community/article-title"
     enabled: true
     layout:
@@ -290,7 +290,7 @@ plugins:
     enabled: true
     options:
       title: Recently updated
-      limit: 8
+      limit: 30
       showTags: true
       hideTagPages: true
       hideFolderPages: true

@@ -61,7 +61,7 @@ async function mark() {
   const idx = await loadIndex()
   unlinkMissingTags(idx)
   const links = document.querySelectorAll<HTMLAnchorElement>(
-    ".explorer a[href], .backlinks a[href], .recent-notes a.internal:not(.tag-link), article .bases-table td a.internal:not(.tag-link)",
+    ".explorer a[href], .backlinks a[href], .recent-notes a.internal:not(.tag-link), article a.internal:not(.tag-link):not(.broken)",
   )
   for (const a of links) {
     if (a.getAttribute("href")?.startsWith("#")) continue
