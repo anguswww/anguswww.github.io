@@ -7,7 +7,7 @@
 
 declare const fetchData: Promise<Record<string, unknown>>
 
-type Entry = { tags?: string[] }
+type Entry = { tags?: string[]; title?: string; content?: string }
 
 const STATUSES = ["outline", "draft", "semi-polished", "polished"] as const
 
@@ -59,6 +59,7 @@ function unlinkMissingTags(idx: Record<string, Entry>) {
 
 async function mark() {
   const idx = await loadIndex()
+  const changed = await loadGrown()
   unlinkMissingTags(idx)
   const links = document.querySelectorAll<HTMLAnchorElement>(
     ".explorer a[href], .backlinks a[href], .recent-notes a.internal:not(.tag-link), article a.internal:not(.tag-link):not(.broken)",
@@ -71,6 +72,11 @@ async function mark() {
       if (a.dataset.status !== status) a.dataset.status = status
     } else if (a.dataset.status) {
       delete a.dataset.status
+    }
+    if (changed.has(slug)) {
+      if (a.dataset.grown === undefined) a.dataset.grown = ""
+    } else if (a.dataset.grown !== undefined) {
+      delete a.dataset.grown
     }
   }
 }
@@ -137,38 +143,113 @@ function trimTaskSpaces() {
   }
 }
 
-// The character at the foot of the panel opens a random note (not a map, not
-// the note you're on). The SPA router rebuilds the page on every navigation,
-// so the button is put back each time.
-function addWander() {
+// ── Garden helpers ──────────────────────────────────────────────────────────
+
+// Pages that are notes or maps (not tag listings, folder listings or the 404).
+function isNote(slug: string): boolean {
+  return slug !== "404" && !slug.startsWith("tags/") && !slug.endsWith("/index")
+}
+
+function hrefFor(slug: string): string {
+  const base = (document.body.dataset.basepath ?? "").replace(/\/$/, "")
+  return `${base}/${slug === "index" ? "" : slug}`
+}
+
+function read<T>(store: Storage, key: string, fallback: T): T {
+  try {
+    const raw = store.getItem(key)
+    return raw === null ? fallback : (JSON.parse(raw) as T)
+  } catch {
+    return fallback
+  }
+}
+function write(store: Storage, key: string, value: unknown) {
+  try {
+    store.setItem(key, JSON.stringify(value))
+  } catch {
+    // private windows and blocked storage: the features below just stay quiet
+  }
+}
+
+// A mark for a note: its character, in its colour, linking to it.
+function markFor(slug: string, entry: Entry | undefined, cls: string): HTMLAnchorElement {
+  const a = document.createElement("a")
+  a.className = cls
+  a.href = hrefFor(slug)
+  const status = statusOf(entry, slug)
+  if (status) a.dataset.status = status
+  const title = entry?.title ?? slug
+  // shown above the mark on hover by CSS; no native tooltip to double it
+  a.dataset.title = title
+  a.setAttribute("aria-label", title)
+  return a
+}
+
+// ── Changed since your last visit ───────────────────────────────────────────
+// A garden changes in place: there is no "new post" to notice. So remember
+// what every note looked like the last time this reader was here, and mark the
+// ones that have changed (or appeared) since. Worked out once per session;
+// opening a note clears its mark.
+
+const SNAPSHOT = "garden-snapshot"
+const GROWN = "garden-grown"
+
+function signature(entry: Entry): string {
+  const text = entry.content ?? ""
+  let h = 5381
+  for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) | 0
+  return `${text.length}:${h}`
+}
+
+let grown: Set<string> | null = null
+async function loadGrown(): Promise<Set<string>> {
+  if (grown) return grown
+  const cached = read<string[] | null>(sessionStorage, GROWN, null)
+  if (cached) return (grown = new Set(cached))
+  const idx = await loadIndex()
+  const now: Record<string, string> = {}
+  for (const slug of Object.keys(idx)) if (isNote(slug)) now[slug] = signature(idx[slug])
+  const before = read<Record<string, string> | null>(localStorage, SNAPSHOT, null)
+  // a first visit has nothing to compare against, so nothing is marked
+  const changed = before ? Object.keys(now).filter((slug) => before[slug] !== now[slug]) : []
+  write(localStorage, SNAPSHOT, now)
+  write(sessionStorage, GROWN, changed)
+  return (grown = new Set(changed))
+}
+
+async function visit(slug: string) {
+  const set = await loadGrown()
+  if (set.delete(slug)) write(sessionStorage, GROWN, [...set])
+}
+
+// ── The foot of the panel: where you've been ───────────────────────────────
+// Beside the character's mark, the notes you came through this session, most
+// recent first: links wander, and this is the way back. Each shows its title
+// above it on hover (CSS, from data-title).
+// The SPA router rebuilds the page on every navigation, so it is rebuilt too.
+
+const TRAIL = "garden-trail"
+const TRAIL_SHOWN = 6
+
+async function addTrail() {
   const panel = document.querySelector<HTMLElement>(".sidebar.left")
-  if (!panel || panel.querySelector(".wander")) return
-  const btn = document.createElement("button")
-  btn.type = "button"
-  btn.className = "wander"
-  // no visible label: it's there to be discovered
-  btn.setAttribute("aria-label", "Open a random note")
-  btn.addEventListener("click", async () => {
-    const idx = await loadIndex()
-    const here = document.body.dataset.slug
-    const slugs = Object.keys(idx).filter(
-      (slug) =>
-        slug !== here &&
-        slug !== "404" &&
-        !slug.startsWith("tags/") &&
-        slug !== "index" &&
-        !slug.endsWith("/index") &&
-        statusOf(idx[slug], slug) !== "map",
-    )
-    if (slugs.length === 0) return
-    const slug = slugs[Math.floor(Math.random() * slugs.length)]
-    const base = (document.body.dataset.basepath ?? "").replace(/\/$/, "")
-    const url = new URL(`${base}/${slug}`, location.origin)
-    const spa = (window as unknown as { spaNavigate?: (u: URL) => void }).spaNavigate
-    if (spa) spa(url)
-    else location.assign(url)
-  })
-  panel.appendChild(btn)
+  if (!panel) return
+  const idx = await loadIndex()
+  const here = document.body.dataset.slug ?? ""
+
+  const before = read<string[]>(sessionStorage, TRAIL, []).filter((slug) => slug !== here && idx[slug])
+  if (idx[here] && isNote(here)) write(sessionStorage, TRAIL, [...before, here].slice(-24))
+
+  // a slower navigation may have finished first
+  panel.querySelector(".trail")?.remove()
+  if (before.length === 0) return
+  const trail = document.createElement("nav")
+  trail.className = "trail"
+  trail.setAttribute("aria-label", "Notes you came through")
+  for (const slug of before.slice(-TRAIL_SHOWN).reverse()) {
+    trail.appendChild(markFor(slug, idx[slug], "trail-mark"))
+  }
+  panel.appendChild(trail)
 }
 
 let scheduled = false
@@ -188,7 +269,8 @@ document.addEventListener("nav", () => {
   observer.disconnect()
   void moveCategories()
   trimTaskSpaces()
-  addWander()
+  void visit(document.body.dataset.slug ?? "")
+  void addTrail()
   // The 404 page is served at whatever URL was missing, so its relative links
   // (the wordmark's ".") resolve against that path. Point it at the site root.
   if (document.body.dataset.slug === "404") {

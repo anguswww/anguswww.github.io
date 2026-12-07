@@ -257,39 +257,112 @@ $row-pad: 0.7rem;
       background: var(--panel);
     }
 
-    // The speaking character's mark at the foot of the panel, in slate. It is
-    // quietly a button (added by oculus.inline.ts): press it and the character
-    // takes you to a note you didn't pick. Unlabelled on purpose, to be found.
-    & > .wander {
+    // the speaking character's mark at the foot of the panel, in slate
+    &::after {
+      content: "";
       flex: none;
       margin-top: auto;
-      align-self: flex-start;
-      display: block;
-      padding: 0;
-      border: none;
-      background: none;
-      cursor: pointer;
+      width: 2.6rem;
+      height: 2.6rem;
+      background: var(--slate);
+      @include glyph-mask;
+    }
+  }
+}
 
+// Beside the character: where you've been this session (oculus.inline.ts),
+// most recent first, fading as it gets older. Each mark is the note's
+// character in its colour, and names the note above itself on hover.
+$foot-pad: 1.75rem;
+$foot-mark: 2.6rem;
+$trail-mark: 0.95rem;
+
+.sidebar.left > .trail {
+  position: absolute;
+  left: calc(#{$side-inset} + #{$foot-mark} + 0.9rem);
+  bottom: calc(#{$foot-pad} + (#{$foot-mark} - #{$trail-mark}) / 2);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  & > .trail-mark {
+    // --mark-glyph, not --glyph, so the page's own character (set on body)
+    // doesn't leak in
+    --mark-glyph: #{map.get($glyphs, open)};
+    --dot: var(--slate);
+    --on-dot: #ffffff;
+    position: relative;
+    display: block;
+    flex: none;
+    width: $trail-mark;
+    height: $trail-mark;
+
+    @each $st, $c in $status-char {
+      &[data-status="#{$st}"] {
+        --dot: var(--#{$c});
+        --on-dot: var(--on-#{$c});
+        --mark-glyph: #{map.get($glyphs, map.get($status-glyph, $st))};
+      }
+    }
+    &[data-status="map"] {
+      --dot: var(--warp);
+      --on-dot: var(--on-warp);
+      --mark-glyph: #{map.get($glyphs, map)};
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--dot);
+      -webkit-mask: var(--mark-glyph) center / contain no-repeat;
+      mask: var(--mark-glyph) center / contain no-repeat;
+      transition: transform 0.18s ease;
+    }
+    @for $i from 1 through 6 {
+      &:nth-child(#{$i})::before {
+        opacity: #{1 - ($i - 1) * 0.14};
+      }
+    }
+
+    // the note's title, on a chip in its colour, above the mark
+    &::after {
+      content: attr(data-title);
+      position: absolute;
+      left: -0.35rem;
+      bottom: calc(100% + 0.55rem);
+      width: max-content;
+      max-width: 13rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: var(--r-sm);
+      background: var(--dot);
+      color: var(--on-dot);
+      font-family: var(--uiFont);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.3;
+      pointer-events: none;
+      opacity: 0;
+    }
+    // later marks sit further right; keep their titles inside the panel
+    &:nth-child(n + 3)::after {
+      left: auto;
+      right: -0.35rem;
+    }
+
+    &:hover,
+    &:focus-visible {
       &::before {
-        content: "";
-        display: block;
-        width: 2.6rem;
-        height: 2.6rem;
-        background: var(--slate);
-        @include glyph-mask;
-        transition: transform 0.18s ease;
+        opacity: 1;
+        transform: scale(1.3) rotate(10deg);
       }
-      &:hover,
-      &:focus-visible {
-        &::before {
-          background: var(--accent);
-          transform: scale(1.1) rotate(10deg);
-        }
+      &::after {
+        opacity: 1;
       }
-      @media (prefers-reduced-motion: reduce) {
-        &::before {
-          transition: none;
-        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &::before {
+        transition: none;
       }
     }
   }
@@ -297,7 +370,7 @@ $row-pad: 0.7rem;
 
 // the phone header has no room for it
 @media all and ($mobile) {
-  .sidebar.left > .wander {
+  .sidebar.left > .trail {
     display: none;
   }
 }
@@ -507,6 +580,18 @@ section.footnotes > h2 {
       font-weight: 600;
       color: var(--dark);
     }
+  }
+
+  // A note that has changed since this reader was last here (oculus.inline.ts)
+  // carries a dot in its colour at the end of its row, until it is opened.
+  & .explorer-content ul li > a[data-grown]:not(.active)::after {
+    content: "";
+    flex: none;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--dot, var(--slate));
   }
 
   // each row's glyph and colour come from its page's status (data-status set by oculus.inline.ts)
@@ -1477,6 +1562,40 @@ article blockquote:not(.callout) {
   padding: 0.22rem 0;
 }
 
+// Contents as a stem: one line down the side with a ring per heading, filled
+// in the page's colour for the sections on screen. Says where you are in the
+// note more plainly than a change of grey.
+.toc ul.toc-content.overflow {
+  // the line runs from the first ring to the last
+  background: linear-gradient(var(--rule), var(--rule)) 0.25rem 0.7rem / 1.5px calc(100% - 1.7rem) no-repeat local;
+
+  & > li:not(.overflow-end) {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: calc(0.22rem + 0.65em - 0.3rem);
+      width: 0.6rem;
+      height: 0.6rem;
+      box-sizing: border-box;
+      border-radius: 50%;
+      border: 1.5px solid var(--slate);
+      background: var(--light);
+    }
+    &:has(> a.in-view)::before {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+  }
+  @for $d from 0 through 6 {
+    & > li.depth-#{$d} {
+      padding-left: calc(1.25rem + #{$d} * 0.75rem);
+    }
+  }
+}
+
 @each $st, $c in $status-char {
   .backlinks ul li > a[data-status="#{$st}"]::before {
     background: var(--#{$c});
@@ -1550,6 +1669,17 @@ body[data-slug="index"] .center > hr {
         background: none;
         // base.scss pads inline links, which outdented a wrapped title's first line
         padding: 0;
+        // changed since your last visit (see the explorer)
+        &[data-grown]::after {
+          content: "";
+          display: inline-block;
+          width: 0.42rem;
+          height: 0.42rem;
+          margin-left: 0.5rem;
+          vertical-align: 0.18em;
+          border-radius: 50%;
+          background: var(--slate);
+        }
         &:hover {
           color: var(--accent-ink);
         }
