@@ -1,0 +1,20 @@
+{
+  "name": "citation-links",
+  "version": "1.0.0",
+  "description": "Turns each reference-list title into a link to its source (DOI, else URL), using the same bibliography file as the citations plugin.",
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": { "import": "./dist/index.js" }, "./package.json": "./package.json" },
+  "main": "./dist/index.js",
+  "quartz": {
+    "name": "citation-links",
+    "displayName": "Citation Links",
+    "category": "transformer",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 86,
+    "defaultEnabled": true,
+    "defaultOptions": { "bibliographyFile": "./bibliography.json" }
+  }
+}

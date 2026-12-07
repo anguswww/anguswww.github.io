@@ -136,15 +136,21 @@ plugins:
     options:
       renderEngine: katex
     order: 80
-  # [@citekey] -> linked numeric citation + reference list at the end of the page.
+  # [@citekey] -> linked author-date citation + reference list at the end of the page.
   # bibliography.json is auto-exported from Zotero (Better BibTeX, "Neuron Steering" collection).
   - source: "@quartz-community/citations"
     enabled: true
     options:
       bibliographyFile: ./bibliography.json
       linkCitations: true
-      csl: ./ieee.csl
+      csl: ./garden-web.csl
     order: 85
+  # Reference titles become links to the source (see plugins/citation-links)
+  - source: ./plugins/citation-links
+    enabled: true
+    options:
+      bibliographyFile: ./bibliography.json
+    order: 86
   - source: "@quartz-community/ox-hugo"
     enabled: false
     order: 91
