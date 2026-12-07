@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-25T09:07:52.674Z
-modified: 2026-12-06T00:59:44.629Z
-published: 2026-12-06T00:59:44.629Z
+modified: 2026-12-07T07:41:17.717Z
+published: 2026-12-07T07:41:17.717Z
 tags:
 categories:
   - "[[UX Design]]"
@@ -69,6 +69,7 @@ Notes are graded on a scale using tags.
 \~~After all of this is done, probably take a break from editing configuration. Massive time sink. probably better to collect a list of issues and then delegate them to claude each week instead of constantly tweaking things.~~ Done. Time for a pause on editing config.
 
 - [ ] fill in index on homepage when there are enough notes
+- [x] better system for citations ✅ 2026-12-07
 
 ## Possible changes
 
@@ -88,6 +89,7 @@ list of ideas that i'm not fully committed to.
 
 | Date       | Changes                                                                                                                                                                                                                       |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-07 | Added citation system                                                                                                                                                                                                         |
 | 2026-11-26 | Organised sidebar; Fixed folder clicks, quote jumps and spacing; Crossed out dead links; Read-only checkboxes; Gem icon for polished notes; Previews match their note; Sidebar on 404 page; Tidied map tables; Justified text |
 | 2026-11-25 | Fixed dot points being misaligned with text; Added Maps                                                                                                                                                                       |
 
