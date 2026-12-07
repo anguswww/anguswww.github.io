@@ -257,16 +257,48 @@ $row-pad: 0.7rem;
       background: var(--panel);
     }
 
-    // the speaking character's mark at the foot of the panel, in slate
-    &::after {
-      content: "";
+    // The speaking character's mark at the foot of the panel, in slate. It is
+    // quietly a button (added by oculus.inline.ts): press it and the character
+    // takes you to a note you didn't pick. Unlabelled on purpose, to be found.
+    & > .wander {
       flex: none;
       margin-top: auto;
-      width: 2.6rem;
-      height: 2.6rem;
-      background: var(--slate);
-      @include glyph-mask;
+      align-self: flex-start;
+      display: block;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 2.6rem;
+        height: 2.6rem;
+        background: var(--slate);
+        @include glyph-mask;
+        transition: transform 0.18s ease;
+      }
+      &:hover,
+      &:focus-visible {
+        &::before {
+          background: var(--accent);
+          transform: scale(1.1) rotate(10deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        &::before {
+          transition: none;
+        }
+      }
     }
+  }
+}
+
+// the phone header has no room for it
+@media all and ($mobile) {
+  .sidebar.left > .wander {
+    display: none;
   }
 }
 
@@ -397,7 +429,8 @@ section.footnotes > h2 {
   & .explorer-content ul li > a,
   & .folder-container .folder-title {
     font-family: var(--uiFont);
-    font-size: 0.95rem;
+    // sized for the narrow panel: most titles fit on one or two lines
+    font-size: 0.875rem;
     font-weight: 400;
     color: var(--ink);
   }
@@ -407,7 +440,7 @@ section.footnotes > h2 {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.5rem 1.25rem 0.5rem $row-pad;
+    padding: 0.45rem 1rem 0.45rem $row-pad;
     margin: 0;
     border-radius: 0;
     opacity: 1;
@@ -422,8 +455,8 @@ section.footnotes > h2 {
     &::before {
       content: "";
       flex: none;
-      width: 1rem;
-      height: 1rem;
+      width: 0.92rem;
+      height: 0.92rem;
       margin: -0.15rem;
       background: var(--dot, var(--slate));
       @include glyph-mask;
@@ -634,20 +667,8 @@ article {
     color: var(--ink);
   }
 
-  // Justified body copy (experiment). Hyphenation keeps word spacing even.
   & p {
-    text-align: justify;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-    hyphenate-limit-chars: 6 3 3;
     text-wrap: pretty;
-
-    // a narrow column can't justify without tearing holes between words
-    @media all and (max-width: 700px) {
-      text-align: left;
-      hyphens: manual;
-      -webkit-hyphens: manual;
-    }
   }
 }
 
@@ -1418,7 +1439,7 @@ article blockquote:not(.callout) {
 .toc ul.toc-content > li > a,
 .backlinks ul li > a {
   font-family: var(--uiFont);
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 400;
   color: var(--ink);
   opacity: 0.55;

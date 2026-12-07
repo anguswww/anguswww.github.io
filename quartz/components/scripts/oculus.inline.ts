@@ -100,7 +100,8 @@ async function moveCategories() {
       if (!chips) {
         chips = document.createElement("ul")
         chips.className = "tags"
-        header.appendChild(chips)
+        // inside the header's row (title, chips, date), not after it
+        ;(header.querySelector(":scope > .popover-hint") ?? header).appendChild(chips)
       }
       a.classList.add("tag-link", "category-chip")
       const li = document.createElement("li")
@@ -119,7 +120,7 @@ async function moveCategories() {
   // directly under the tag row, so the two rows read as one block
   if (notes) {
     if (chips) chips.after(notes)
-    else header.appendChild(notes)
+    else (header.querySelector(":scope > .popover-hint") ?? header).appendChild(notes)
   }
   nav.remove()
 }
@@ -134,6 +135,40 @@ function trimTaskSpaces() {
       next.textContent = next.textContent!.replace(/^\s+/, "")
     }
   }
+}
+
+// The character at the foot of the panel opens a random note (not a map, not
+// the note you're on). The SPA router rebuilds the page on every navigation,
+// so the button is put back each time.
+function addWander() {
+  const panel = document.querySelector<HTMLElement>(".sidebar.left")
+  if (!panel || panel.querySelector(".wander")) return
+  const btn = document.createElement("button")
+  btn.type = "button"
+  btn.className = "wander"
+  // no visible label: it's there to be discovered
+  btn.setAttribute("aria-label", "Open a random note")
+  btn.addEventListener("click", async () => {
+    const idx = await loadIndex()
+    const here = document.body.dataset.slug
+    const slugs = Object.keys(idx).filter(
+      (slug) =>
+        slug !== here &&
+        slug !== "404" &&
+        !slug.startsWith("tags/") &&
+        slug !== "index" &&
+        !slug.endsWith("/index") &&
+        statusOf(idx[slug], slug) !== "map",
+    )
+    if (slugs.length === 0) return
+    const slug = slugs[Math.floor(Math.random() * slugs.length)]
+    const base = (document.body.dataset.basepath ?? "").replace(/\/$/, "")
+    const url = new URL(`${base}/${slug}`, location.origin)
+    const spa = (window as unknown as { spaNavigate?: (u: URL) => void }).spaNavigate
+    if (spa) spa(url)
+    else location.assign(url)
+  })
+  panel.appendChild(btn)
 }
 
 let scheduled = false
@@ -153,6 +188,7 @@ document.addEventListener("nav", () => {
   observer.disconnect()
   void moveCategories()
   trimTaskSpaces()
+  addWander()
   // The 404 page is served at whatever URL was missing, so its relative links
   // (the wordmark's ".") resolve against that path. Point it at the site root.
   if (document.body.dataset.slug === "404") {
