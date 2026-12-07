@@ -242,6 +242,8 @@ $row-pad: 0.7rem;
     // and the wordmark share the panel's left edge
     & > .explorer {
       margin-left: -$row-pad;
+      // keeps the line above the foot row clear for the trail's titles
+      margin-bottom: 0.7rem;
       & .title-button {
         padding-left: $row-pad;
       }
@@ -272,7 +274,8 @@ $row-pad: 0.7rem;
 
 // Beside the character: where you've been this session (oculus.inline.ts),
 // most recent first, fading as it gets older. Each mark is the note's
-// character in its colour, and names the note above itself on hover.
+// character in its colour. Pointing at one names it on a line above the foot
+// row: always the same place, so the name doesn't chase the pointer.
 $foot-pad: 1.75rem;
 $foot-mark: 2.6rem;
 $trail-mark: 0.95rem;
@@ -290,8 +293,6 @@ $trail-mark: 0.95rem;
     // doesn't leak in
     --mark-glyph: #{map.get($glyphs, open)};
     --dot: var(--slate);
-    --on-dot: #ffffff;
-    position: relative;
     display: block;
     flex: none;
     width: $trail-mark;
@@ -300,20 +301,19 @@ $trail-mark: 0.95rem;
     @each $st, $c in $status-char {
       &[data-status="#{$st}"] {
         --dot: var(--#{$c});
-        --on-dot: var(--on-#{$c});
         --mark-glyph: #{map.get($glyphs, map.get($status-glyph, $st))};
       }
     }
     &[data-status="map"] {
       --dot: var(--warp);
-      --on-dot: var(--on-warp);
       --mark-glyph: #{map.get($glyphs, map)};
     }
 
     &::before {
       content: "";
-      position: absolute;
-      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
       background: var(--dot);
       -webkit-mask: var(--mark-glyph) center / contain no-repeat;
       mask: var(--mark-glyph) center / contain no-repeat;
@@ -325,29 +325,25 @@ $trail-mark: 0.95rem;
       }
     }
 
-    // the note's title, on a chip in its colour, above the mark
+    // The note's title. Positioned against the trail, not the mark, so every
+    // title appears on the same line: above the foot row, starting at the
+    // character's left edge.
     &::after {
       content: attr(data-title);
       position: absolute;
-      left: -0.35rem;
-      bottom: calc(100% + 0.55rem);
-      width: max-content;
-      max-width: 13rem;
-      padding: 0.3rem 0.55rem;
-      border-radius: var(--r-sm);
-      background: var(--dot);
-      color: var(--on-dot);
+      left: calc(-1 * (#{$foot-mark} + 0.9rem));
+      bottom: calc(100% + (#{$foot-mark} - #{$trail-mark}) / 2 + 0.6rem);
+      width: calc(#{$sidePanelWidth} - 2 * #{$side-inset});
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
       font-family: var(--uiFont);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       line-height: 1.3;
+      color: var(--ink);
       pointer-events: none;
       opacity: 0;
-    }
-    // later marks sit further right; keep their titles inside the panel
-    &:nth-child(n + 3)::after {
-      left: auto;
-      right: -0.35rem;
     }
 
     &:hover,
