@@ -3,20 +3,6 @@
 @use "sass:string";
 @use "./variables.scss" as *;
 
-// Character glyphs (generated). Single-colour versions are used as masks;
-// the dock is a multi-colour row.
-$glyphs: (
-  map: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='%23000'/%3E%3C/svg%3E"),
-  open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23000'/%3E%3C/svg%3E"),
-  sunny: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12.00,0.50 14.53,5.90 20.13,3.87 18.10,9.47 23.50,12.00 18.10,14.53 20.13,20.13 14.53,18.10 12.00,23.50 9.47,18.10 3.87,20.13 5.90,14.53 0.50,12.00 5.90,9.47 3.87,3.87 9.47,5.90' fill='%23000' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E"),
-  warp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Crect width='24' height='24' fill='%23fff'/%3E%3Cg fill='%23000' transform='rotate(-35 12 12)'%3E%3Crect x='-4' y='7.2' width='20' height='2.6'/%3E%3Crect x='8' y='14.2' width='20' height='2.6'/%3E%3C/g%3E%3C/mask%3E%3Ccircle cx='12' cy='12' r='10' fill='%23000' mask='url(%23m)'/%3E%3C/svg%3E"),
-  ember: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(0.0 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(25.714285714285715 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(51.42857142857143 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(77.14285714285714 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(102.85714285714286 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(128.57142857142858 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(154.28571428571428 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(180.0 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(205.71428571428572 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(231.42857142857142 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(257.14285714285717 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(282.85714285714283 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(308.57142857142856 12 12)'/%3E%3Crect x='10.85' y='0.5999999999999996' width='2.3' height='5.2' rx='1.15' transform='rotate(334.2857142857143 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='3.6' fill='%23000'/%3E%3C/svg%3E"),
-  blossom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Ccircle cx='12.00' cy='6.80' r='4.6'/%3E%3Ccircle cx='16.95' cy='10.39' r='4.6'/%3E%3Ccircle cx='15.06' cy='16.21' r='4.6'/%3E%3Ccircle cx='8.94' cy='16.21' r='4.6'/%3E%3Ccircle cx='7.05' cy='10.39' r='4.6'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%23fff'/%3E%3C/svg%3E"),
-  // polished: a cut gem ("coal into diamonds"), so it isn't the plain no-status circle
-  gem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='g'%3E%3Crect width='24' height='24' fill='%23fff'/%3E%3Cpath d='M2 9.6H22M8.6 9.6L12 21M15.4 9.6L12 21M8.6 9.6L10.4 3.4M15.4 9.6L13.6 3.4' stroke='%23000' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/mask%3E%3Cpath d='M6.8 3.4H17.2L22.4 9.6L12 21.8L1.6 9.6Z' fill='%23000' stroke='%23000' stroke-width='1.2' stroke-linejoin='round' mask='url(%23g)'/%3E%3C/svg%3E"),
-  leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8 C19.5 6 19.5 18 12 22.2 C4.5 18 4.5 6 12 1.8Z' fill='%23000' transform='rotate(35 12 12)'/%3E%3C/svg%3E"),
-);
-
 // ─────────────────────────────────────────────────────────────────────────────
 //  AERO
 //  The Frutiger Aero skin (design system: "anguswww Aero").
@@ -165,13 +151,13 @@ $glyphs: (
 
 // ── Hues, statuses, and the things built from them ──────────────────────────
 
-// the dark label colour baked into each hue's glyph image (same as --on-<hue>)
-$hue-on: (
-  aqua: "04293f",
-  leaf: "0f3d04",
-  sun: "4a2c00",
-  ember: "4d1204",
-  violet: "26104f",
+// each hue's gel stops as plain hex, for painting into the icon images
+$hue-hex: (
+  aqua: (a: "5cc6f8", b: "1ea4e6", e: "0a6fae", on: "04293f", l: "a8e4ff"),
+  leaf: (a: "93dc4b", b: "58b81c", e: "2f7d0b", on: "0f3d04", l: "cbf49a"),
+  sun: (a: "ffd052", b: "ffb61a", e: "b97800", on: "4a2c00", l: "ffeaa6"),
+  ember: (a: "ff9a7d", b: "ff7350", e: "c9431f", on: "4d1204", l: "ffc9b8"),
+  violet: (a: "c3a6f4", b: "a583ea", e: "6f45c0", on: "26104f", l: "e1d3fc"),
 );
 
 $status-hue: (
@@ -181,12 +167,35 @@ $status-hue: (
   polished: aqua,
 );
 
-// status → glyph. Polished is a gem ("coal into diamonds").
-$status-glyph: (
-  outline: ember,
-  draft: sunny,
-  semi-polished: leaf,
-  polished: gem,
+// The garden: a note grows from seed to sprout to leaf to bloom. A map is a
+// compass rose. s is the silhouette (filled with the gel), d is detail drawn
+// over it, dot is a pale inset.
+$garden: (
+  outline: (
+    s: "<ellipse cx='12' cy='12.5' rx='5.6' ry='8' transform='rotate(28 12 12)'/>",
+    d: "<path d='M10.6 8.5c1.7 2.2 2 5.2.7 8'/>",
+    dot: "",
+  ),
+  draft: (
+    s: "<rect x='10.9' y='11' width='2.2' height='10.5' rx='1.1'/><path d='M12 13.5C12 9 9 6 3.5 6C3.5 10.5 7 13.5 12 13.5Z'/><path d='M12 11C12 7 14.5 4 20.5 4C20.5 8 17 11 12 11Z'/>",
+    d: "",
+    dot: "",
+  ),
+  semi-polished: (
+    s: "<path d='M12 1.8C19.5 6 19.5 18 12 22.2C4.5 18 4.5 6 12 1.8Z' transform='rotate(35 12 12)'/>",
+    d: "<path d='M12 6V20' transform='rotate(35 12 12)'/>",
+    dot: "",
+  ),
+  polished: (
+    s: "<circle cx='12' cy='6.6' r='4.4'/><circle cx='17.14' cy='10.33' r='4.4'/><circle cx='15.17' cy='16.37' r='4.4'/><circle cx='8.83' cy='16.37' r='4.4'/><circle cx='6.86' cy='10.33' r='4.4'/>",
+    d: "",
+    dot: "<circle cx='12' cy='12' r='3'/>",
+  ),
+  map: (
+    s: "<path d='M12 1.5L14.6 9.4L22.5 12L14.6 14.6L12 22.5L9.4 14.6L1.5 12L9.4 9.4Z'/>",
+    d: "",
+    dot: "<circle cx='12' cy='12' r='1.7'/>",
+  ),
 );
 
 @function str-replace($s, $find, $with) {
@@ -198,9 +207,44 @@ $status-glyph: (
   @return $s;
 }
 
-// a glyph as a painted image (not a mask), so it can sit on a gradient orb
-@function glyph-img($name, $hue) {
-  @return string.unquote(str-replace("#{map.get($glyphs, $name)}", "%23000", "%23#{map.get($hue-on, $hue)}"));
+@function svg-url($inner) {
+  $svg: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>#{$inner}</svg>";
+  $svg: str-replace(str-replace(str-replace($svg, "#", "%23"), "<", "%3C"), ">", "%3E");
+  @return string.unquote('url("data:image/svg+xml,#{$svg}")');
+}
+
+// A glossy icon in a hue: gel fill, a darker edge, one specular highlight.
+// $glass paints it pale, for sitting on a pill of the same hue.
+@function icon($st, $hue, $glass: false) {
+  $i: map.get($garden, $st);
+  $h: map.get($hue-hex, $hue);
+  $top: map.get($h, a);
+  $bot: map.get($h, b);
+  $dot: map.get($h, l);
+  @if $glass {
+    $top: "ffffff";
+    $bot: map.get($h, l);
+    $dot: map.get($h, b);
+  }
+  $e: map.get($h, e);
+  $s: map.get($i, s);
+  $out: "<defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='##{$top}'/><stop offset='1' stop-color='##{$bot}'/></linearGradient>" +
+    "<linearGradient id='h' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff' stop-opacity='.8'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></linearGradient>" +
+    "<clipPath id='c'>#{$s}</clipPath></defs>" +
+    "<g fill='url(#g)' stroke='##{$e}' stroke-width='1' stroke-linejoin='round'>#{$s}</g>" +
+    "<ellipse cx='12' cy='4' rx='13' ry='8.5' fill='url(#h)' clip-path='url(#c)'/>";
+  @if map.get($i, d) != "" {
+    $out: $out + "<g fill='none' stroke='##{map.get($h, on)}' stroke-opacity='.38' stroke-width='1' stroke-linecap='round'>#{map.get($i, d)}</g>";
+  }
+  @if map.get($i, dot) != "" {
+    $out: $out + "<g fill='##{$dot}' stroke='##{$e}' stroke-width='1'>#{map.get($i, dot)}</g>";
+  }
+  @return svg-url($out);
+}
+
+// no status: bare ground, a dashed ring
+@function ring($hex) {
+  @return svg-url("<circle cx='12' cy='12' r='7' fill='none' stroke='##{$hex}' stroke-width='1.6' stroke-dasharray='2.6 2.6'/>");
 }
 
 @mixin hue($h) {
@@ -215,7 +259,7 @@ $status-glyph: (
   --accent-ink: var(--#{$h}-ink);
 }
 
-// no status: a silver orb with no glyph
+// no status: silver, and the dashed ring
 @mixin silver {
   --g-300: var(--silver-top);
   --g-400: var(--silver-top);
@@ -226,35 +270,29 @@ $status-glyph: (
   --accent: var(--control-edge);
   --on-accent: var(--surface);
   --accent-ink: var(--ink-muted);
-  --glyph-img: none;
-  --orb-r: 50%;
+  --icon: var(--icon-none);
+  --icon-glass: var(--icon-none);
 }
 
 @mixin status-vars($st) {
   $h: map.get($status-hue, $st);
   @include hue($h);
-  --glyph-img: #{glyph-img(map.get($status-glyph, $st), $h)};
-  --orb-r: 50%;
+  --icon: #{icon($st, $h)};
+  --icon-glass: #{icon($st, $h, true)};
 }
 
-// Maps take violet and the rounded square.
+// Maps take violet and the compass rose.
 @mixin map-page {
   @include hue(violet);
-  --glyph-img: #{glyph-img(map, violet)};
-  --orb-r: 30%;
+  --icon: #{icon(map, violet)};
+  --icon-glass: #{icon(map, violet, true)};
 }
 
-// A glossy sphere: gel fill, a foot glow, one specular highlight, the glyph.
+// The note's icon, standing on its own. (Still called orb where it is used:
+// it marks the same places the orbs did.)
 @mixin orb {
-  box-sizing: border-box;
-  border: 1px solid var(--g-700);
-  border-radius: var(--orb-r, 50%);
-  background:
-    var(--glyph-img, none) center / 56% no-repeat,
-    radial-gradient(ellipse 72% 48% at 50% 6%, var(--shine-hi), transparent 100%),
-    radial-gradient(circle at 50% 118%, var(--g-300), transparent 58%),
-    linear-gradient(180deg, var(--g-400), var(--g-500));
-  box-shadow: var(--shadow-orb);
+  background: var(--icon) center / contain no-repeat;
+  filter: drop-shadow(0 1px 1.5px var(--icon-shadow));
 }
 
 @mixin gel {
@@ -275,7 +313,13 @@ $status-glyph: (
 }
 
 :root {
+  --icon-none: #{ring("4f83a6")};
+  --icon-shadow: rgba(10, 60, 100, 0.35);
   @include silver;
+}
+:root[saved-theme="dark"] {
+  --icon-none: #{ring("8fb6d1")};
+  --icon-shadow: rgba(0, 0, 0, 0.6);
 }
 
 // Anything that stands for one note starts silver, so the current page's hue
@@ -1070,21 +1114,25 @@ a.internal.tag-link {
   }
 }
 
-// a chip that leads with an orb: a status, or a map the note belongs to
+// A chip that leads with an icon: a status, or a map the note belongs to.
+// The whole pill is the hue's gel; the icon sits in it as pale glass.
 @mixin orb-chip {
-  gap: 0.4rem;
-  padding-left: 0.2rem;
-  border-color: color-mix(in srgb, var(--g-700) 50%, transparent);
-  background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--g-500) 16%, var(--surface)));
-  color: var(--g-ink);
+  @include gel;
+  gap: 0.35rem;
+  padding-left: 0.45rem;
 
   &::before {
     content: "" !important;
     flex: none;
     margin: 0;
-    width: 1.2rem;
-    height: 1.2rem;
-    @include orb;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: var(--icon-glass) center / contain no-repeat;
+  }
+  &:hover {
+    border-color: var(--g-700);
+    filter: brightness(1.05) saturate(1.08);
+    box-shadow: var(--shadow-gel), var(--shadow-glow);
   }
 }
 
@@ -1120,7 +1168,6 @@ ul.tags a.internal.category-chip {
   // a map that isn't published: scaffolding (slate on panel), hollow square
   &.missing {
     @include silver;
-    --orb-r: 30%;
     pointer-events: none;
   }
 }
@@ -1509,9 +1556,9 @@ article blockquote:not(.callout) {
   box-shadow: var(--shadow-glass);
   font-family: var(--bodyFont);
 
-  // the type shows in a tinted title bar and an orb that holds the icon
+  // the type shows in a tinted title bar and its icon
   & > .callout-title {
-    padding: 0.45rem 1rem 0.45rem 0.55rem;
+    padding: 0.5rem 1rem 0.5rem 0.8rem;
     gap: 0.5rem;
     align-items: center;
     border-bottom: 1px solid color-mix(in srgb, var(--g-700) 22%, transparent);
@@ -1525,23 +1572,11 @@ article blockquote:not(.callout) {
     font-weight: 700;
     color: var(--ink);
 
-    --glyph-img: none;
-    --orb-r: 50%;
-    &::before {
-      content: "";
-      flex: none;
-      width: 1.5rem;
-      height: 1.5rem;
-      @include orb;
-    }
-    // the icon sits centred on the orb
     & .callout-icon {
-      position: relative;
       flex: none;
-      width: 0.85rem;
-      height: 0.85rem;
-      margin: 0 0.325rem 0 -1.675rem;
-      background-color: var(--g-on);
+      width: 1.1rem;
+      height: 1.1rem;
+      background-color: var(--g-ink);
     }
     & .fold-callout-icon {
       background-color: var(--ink-muted);
