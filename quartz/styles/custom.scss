@@ -955,7 +955,6 @@ article :is(h1, h2, h3, h4) {
   font-family: var(--headerFont);
   color: var(--ink);
   letter-spacing: -0.01em;
-  text-wrap: balance;
 }
 
 // Keep body copy close to the heading it belongs to.
