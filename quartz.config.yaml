@@ -41,7 +41,7 @@ configuration:
         gray: "#4f83a6"
         darkgray: "#0f2f45"
         dark: "#0f2f45"
-        secondary: "#06639e"
+        secondary: "#0075cc"
         tertiary: "#1ea4e6"
         highlight: "#eaf7ff"
         textHighlight: "#ffd05273"
@@ -291,7 +291,8 @@ plugins:
     options:
       title: Recently updated
       limit: 30
-      showTags: true
+      # the icon before each title already shows the status
+      showTags: false
       hideTagPages: true
       hideFolderPages: true
     layout:

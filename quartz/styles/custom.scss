@@ -59,31 +59,31 @@
   --aqua-500: #1ea4e6;
   --aqua-700: #0a6fae;
   --on-aqua: #04293f;
-  --aqua-ink: #06639e;
+  --aqua-ink: #0075cc;
   --leaf-300: #cbf49a;
   --leaf-400: #93dc4b;
   --leaf-500: #58b81c;
   --leaf-700: #2f7d0b;
   --on-leaf: #0f3d04;
-  --leaf-ink: #24700a;
+  --leaf-ink: #2b8200;
   --sun-300: #ffeaa6;
   --sun-400: #ffd052;
   --sun-500: #ffb61a;
   --sun-700: #b97800;
   --on-sun: #4a2c00;
-  --sun-ink: #8a5a00;
+  --sun-ink: #a36200;
   --ember-300: #ffc9b8;
   --ember-400: #ff9a7d;
   --ember-500: #ff7350;
   --ember-700: #c9431f;
   --on-ember: #4d1204;
-  --ember-ink: #b93a1c;
+  --ember-ink: #d23812;
   --violet-300: #e1d3fc;
   --violet-400: #c3a6f4;
   --violet-500: #a583ea;
   --violet-700: #6f45c0;
   --on-violet: #26104f;
-  --violet-ink: #6b3fb8;
+  --violet-ink: #7c48d8;
 
   --shadow-gel: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(0, 40, 80, 0.16), 0 1px 2px rgba(10, 60, 100, 0.28);
   --shadow-orb: inset 0 -2px 3px rgba(255, 255, 255, 0.35), 0 1px 2px rgba(10, 60, 100, 0.32);
@@ -1012,8 +1012,8 @@ article a.external {
   border-radius: 0;
   color: var(--g-ink);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--g-500) 75%, transparent);
-  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--g-500);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
 
   &:hover {
