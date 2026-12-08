@@ -172,8 +172,8 @@ $status-hue: (
 // over it, dot is a pale inset.
 $garden: (
   outline: (
-    s: "<ellipse cx='12' cy='12.5' rx='5.6' ry='8' transform='rotate(28 12 12)'/>",
-    d: "<path d='M10.6 8.5c1.7 2.2 2 5.2.7 8'/>",
+    s: "<ellipse cx='12' cy='13' rx='8.4' ry='5.7' transform='rotate(-14 12 13)'/>",
+    d: "<path d='M5.2 14.6c4.2 1.4 9.4.4 13.2-2.6'/>",
     dot: "",
   ),
   draft: (
@@ -242,9 +242,10 @@ $garden: (
   @return svg-url($out);
 }
 
-// no status: bare ground, a dashed ring
+// no status: bare ground, a dashed ring. pathLength makes eight equal dashes
+// with no short one at the seam; the offset centres them on the axes.
 @function ring($hex) {
-  @return svg-url("<circle cx='12' cy='12' r='7' fill='none' stroke='##{$hex}' stroke-width='1.6' stroke-dasharray='2.6 2.6'/>");
+  @return svg-url("<circle cx='12' cy='12' r='7' fill='none' stroke='##{$hex}' stroke-width='1.6' pathLength='16' stroke-dasharray='1 1' stroke-dashoffset='0.5'/>");
 }
 
 @mixin hue($h) {
