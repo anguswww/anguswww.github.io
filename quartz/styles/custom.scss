@@ -564,7 +564,8 @@ $trail-mark: 1.1rem;
   font-kerning: normal;
   font-synthesis: none;
   line-height: 1;
-  margin: 0 0 0.9rem;
+  // the panel's own gap spaces the wordmark, the toolbar and the explorer evenly
+  margin: 0;
 
   & a {
     display: inline-flex;
@@ -579,6 +580,9 @@ $trail-mark: 1.1rem;
       flex: none;
       width: 1.75rem;
       height: 1.75rem;
+      // the sprout's leaf starts a little inside its box; pull it out so the
+      // leaf tip, the search field and the explorer share one left edge
+      margin-left: -0.25rem;
       background: #{icon(draft, leaf)} center / contain no-repeat;
       filter: drop-shadow(0 1px 1.5px var(--icon-shadow));
     }
