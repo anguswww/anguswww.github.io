@@ -95,7 +95,7 @@
   --r-lg: 16px;
   --r-md: 10px;
   --r-sm: 6px;
-  --uiFont: var(--bodyFont);
+  --uiFont: var(--headerFont);
 
   // names the graph (plugins/oculus-graph) and older rules still read
   --open: #1ea4e6;
@@ -433,7 +433,7 @@ $row-pad: 0.7rem;
   .page > #quartz-body .sidebar.left {
     background: var(--glass);
     box-shadow: inset -1px 0 0 var(--glass-edge);
-    padding: 3.25rem 0 1.75rem $side-inset;
+    padding: 1.5rem 0 1.75rem $side-inset;
 
     & > :not(.explorer) {
       margin-right: 2rem;
@@ -558,8 +558,8 @@ $trail-mark: 1.1rem;
 
 .page-title {
   font-family: var(--titleFont);
-  font-size: 1.7rem;
-  font-weight: 300;
+  font-size: 1.45rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   font-kerning: normal;
   font-synthesis: none;
@@ -837,10 +837,10 @@ section.footnotes > h2 {
 // The title: light and large, introduced by the page's orb.
 h1.article-title {
   font-family: var(--headerFont);
-  font-size: clamp(2.2rem, 4.2vw, 3rem);
-  font-weight: 300;
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink);
   margin: 1.4rem 0 0.9rem;
   display: flex;
@@ -953,28 +953,27 @@ article :is(h1, h2, h3, h4, h5, h6)[id] {
   scroll-margin-top: 1.5rem;
 }
 
-// weight drops as size rises: nothing above 26px is bold
 article h1 {
   font-size: 2rem;
-  font-weight: 300;
+  font-weight: 600;
   line-height: 1.2;
   margin-top: 2rem;
 }
 article h2 {
   font-size: 1.625rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.25;
   margin-top: 2rem;
 }
 article h3 {
   font-size: 1.1875rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
   margin-top: 1.5rem;
 }
 article h4 {
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-top: 1.1rem;
 }
 article h5,
@@ -1784,7 +1783,7 @@ body[data-slug="index"] .center > hr {
 
     & .desc h3 {
       margin: 0;
-      font-family: var(--bodyFont);
+      font-family: var(--uiFont);
       font-size: 1rem;
       font-weight: 600;
       line-height: 1.35;
@@ -1892,7 +1891,7 @@ body[data-slug="index"] .center > hr {
     color: var(--slate-ink);
   }
   & .section .desc h3 > a {
-    font-family: var(--bodyFont);
+    font-family: var(--uiFont);
     font-style: normal;
     font-weight: 600;
     font-size: 1rem;

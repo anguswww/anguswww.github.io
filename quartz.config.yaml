@@ -20,15 +20,17 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
+      # Red Hat Display for titles, headings and the interface; Literata for
+      # the note body.
       title:
-        name: Open Sans
-        weights: [300, 400]
+        name: Red Hat Display
+        weights: [500, 700]
       header:
-        name: Open Sans
-        weights: [300, 400, 600]
-        includeItalic: true
+        name: Red Hat Display
+        weights: [400, 500, 600, 700]
+        includeItalic: false
       body:
-        name: Open Sans
+        name: Literata
         weights: [400, 600, 700]
         includeItalic: true
       code:
