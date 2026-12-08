@@ -554,12 +554,12 @@ $trail-mark: 1.1rem;
   }
 }
 
-// ── Site title: the slate serif wordmark ────────────────────────────────────
+// ── Site title: a sprout and the name ────────────────────────────────────
 
 .page-title {
   font-family: var(--titleFont);
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
   font-kerning: normal;
   font-synthesis: none;
@@ -567,8 +567,21 @@ $trail-mark: 1.1rem;
   margin: 0 0 0.9rem;
 
   & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     color: var(--ink);
     background: none;
+
+    // the logo: a green sprout, the same shape as the Draft icon
+    &::before {
+      content: "";
+      flex: none;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: #{icon(draft, leaf)} center / contain no-repeat;
+      filter: drop-shadow(0 1px 1.5px var(--icon-shadow));
+    }
     &:hover {
       color: var(--aqua-ink);
     }

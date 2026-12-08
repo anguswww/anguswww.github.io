@@ -24,7 +24,7 @@ configuration:
       # the note body.
       title:
         name: Red Hat Display
-        weights: [500, 700]
+        weights: [600]
       header:
         name: Red Hat Display
         weights: [400, 500, 600, 700]
