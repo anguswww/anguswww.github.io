@@ -87,9 +87,26 @@ function formatFontSpecification(
 
 export function googleFontHref(theme: Theme) {
   const { header, body, code } = theme.typography
+  const codeFont = formatFontSpecification("code", code)
+
+  // One family for both header and body: Google Fonts rejects a family named
+  // twice, so request it once with the weights of both.
+  if (getFontSpecificationName(header) === getFontSpecificationName(body)) {
+    const h = typeof header === "string" ? { name: header } : header
+    const b = typeof body === "string" ? { name: body } : body
+    const weights = [...new Set([...(h.weights ?? [400, 700]), ...(b.weights ?? [400, 600])])].sort(
+      (x, y) => x - y,
+    )
+    const merged = formatFontSpecification("body", {
+      name: b.name,
+      weights,
+      includeItalic: (h.includeItalic ?? false) || (b.includeItalic ?? true),
+    })
+    return `https://fonts.googleapis.com/css2?family=${merged}&family=${codeFont}&display=swap`
+  }
+
   const headerFont = formatFontSpecification("header", header)
   const bodyFont = formatFontSpecification("body", body)
-  const codeFont = formatFontSpecification("code", code)
 
   return `https://fonts.googleapis.com/css2?family=${headerFont}&family=${bodyFont}&family=${codeFont}&display=swap`
 }

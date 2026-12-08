@@ -14,47 +14,47 @@ configuration:
     - templates
     - .obsidian
   theme:
-    # "Oculus": drawn from the shelved OpenAI identity/UI concept by Area.
-    # White page, slate chrome, flat character colours. Character colours and
-    # component styling live in quartz/styles/custom.scss.
+    # "Aero": a Frutiger Aero skin. Sky ground, glass panels, gel controls and
+    # glossy status orbs. Hues and component styling live in
+    # quartz/styles/custom.scss; the design system is "anguswww Aero".
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
       title:
-        name: Newsreader
-        weights: [500, 600]
+        name: Open Sans
+        weights: [300, 400]
       header:
-        name: Newsreader
-        weights: [400, 500, 600]
+        name: Open Sans
+        weights: [300, 400, 600]
         includeItalic: true
       body:
-        name: Inter
-        weights: [400, 500, 600, 700]
-        includeItalic: false
+        name: Open Sans
+        weights: [400, 600, 700]
+        includeItalic: true
       code:
-        name: JetBrains Mono
-        weights: [400, 500]
+        name: Inconsolata
+        weights: [400, 500, 600]
     colors:
       lightMode:
-        light: "#ffffff"
-        lightgray: "#e6eaee"
-        gray: "#8ea4b8"
-        darkgray: "#262a2c"
-        dark: "#000000"
-        secondary: "#27b9ff"
-        tertiary: "#b388e4"
-        highlight: "#f3f9ff"
-        textHighlight: "#ffb80066"
+        light: "#f6fcff"
+        lightgray: "#c9e0f0"
+        gray: "#4f83a6"
+        darkgray: "#0f2f45"
+        dark: "#0f2f45"
+        secondary: "#06639e"
+        tertiary: "#1ea4e6"
+        highlight: "#eaf7ff"
+        textHighlight: "#ffd05273"
       darkMode:
-        light: "#1e1e1e"
-        lightgray: "#3a3a3a"
-        gray: "#8ea4b8"
-        darkgray: "#e8e8e8"
+        light: "#0d2a3f"
+        lightgray: "#1f4259"
+        gray: "#6fa3c6"
+        darkgray: "#eaf6fd"
         dark: "#ffffff"
-        secondary: "#27b9ff"
-        tertiary: "#b388e4"
-        highlight: "#2a2a2a"
-        textHighlight: "#ffb80055"
+        secondary: "#7fd0ff"
+        tertiary: "#5cc6f8"
+        highlight: "#143a55"
+        textHighlight: "#ffd05255"
   links:
     markdownLinkResolution: shortest
     openLinksInNewTab: true
