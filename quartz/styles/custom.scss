@@ -71,7 +71,9 @@
   --sun-500: #ffb61a;
   --sun-700: #b97800;
   --on-sun: #4a2c00;
-  --sun-ink: #a36200;
+  // brighter than the other inks at the owner's request: about 3.3:1 on the
+  // pale ground, below the 4.5:1 the rest hold
+  --sun-ink: #c47a00;
   --ember-300: #ffc9b8;
   --ember-400: #ff9a7d;
   --ember-500: #ff7350;
