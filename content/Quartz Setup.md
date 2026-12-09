@@ -1,8 +1,8 @@
 ---
 publish: true
-created: 2026-11-25T09:07:52.674Z
-modified: 2026-12-07T07:41:17.717Z
-published: 2026-12-07T07:41:17.717Z
+created: "[[2026-11-25]]"
+modified: 2026-12-09T00:17:09.394Z
+published: 2026-12-09T00:17:09.394Z
 tags:
 categories:
   - "[[UX Design]]"
@@ -89,6 +89,7 @@ list of ideas that i'm not fully committed to.
 
 | Date       | Changes                                                                                                                                                                                                                       |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-09 | "Frutiger aero" redesign: status tag changes, font change, colour scheme, gradients everywhere, breadcrumbs at bottom, wordmark has icon, favicon change from default.                                                        |
 | 2026-12-07 | Added citation system                                                                                                                                                                                                         |
 | 2026-11-26 | Organised sidebar; Fixed folder clicks, quote jumps and spacing; Crossed out dead links; Read-only checkboxes; Gem icon for polished notes; Previews match their note; Sidebar on 404 page; Tidied map tables; Justified text |
 | 2026-11-25 | Fixed dot points being misaligned with text; Added Maps                                                                                                                                                                       |

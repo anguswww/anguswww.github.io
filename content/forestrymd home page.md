@@ -2,9 +2,9 @@
 publish: true
 permalink: index
 title: Home
-created: 2026-11-20T04:01:29.816Z
-modified: 2026-12-06T00:59:44.532Z
-published: 2026-12-06T00:59:44.532Z
+created: "[[2026-11-19]]"
+modified: 2026-12-07T12:00:49.873Z
+published: 2026-12-07T12:00:49.873Z
 tags:
   - map
 categories:
@@ -24,4 +24,4 @@ This site is a [[Digital Gardening|Digital Garden]], filled with ideas, projects
 | -------------------- | --------------------------- |
 | angus.wwww@gmail.com | https://github.com/anguswww |
 
-## Index
+# Index
