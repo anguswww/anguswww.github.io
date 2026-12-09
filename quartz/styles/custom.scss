@@ -260,6 +260,8 @@ $garden: (
   --accent: var(--#{$h}-500);
   --on-accent: var(--on-#{$h});
   --accent-ink: var(--#{$h}-ink);
+  --dot-300: var(--#{$h}-300);
+  --dot-500: var(--#{$h}-500);
 }
 
 // no status: silver, and the dashed ring
@@ -275,6 +277,9 @@ $garden: (
   --accent-ink: var(--ink-muted);
   --icon: var(--icon-none);
   --icon-glass: var(--icon-none);
+  // a filled marker on a page with no status: solid, so it differs from an empty ring
+  --dot-300: var(--control-edge);
+  --dot-500: var(--control-edge);
 }
 
 @mixin status-vars($st) {
@@ -1724,8 +1729,9 @@ article blockquote:not(.callout) {
       background: var(--light);
     }
     &:has(> a.in-view)::before {
-      border: 1px solid var(--aqua-700);
-      background: radial-gradient(circle at 50% 15%, var(--aqua-300), var(--aqua-500) 72%);
+      // the page's own hue, like its icon
+      border: 1px solid var(--g-700);
+      background: radial-gradient(circle at 50% 15%, var(--dot-300), var(--dot-500) 72%);
       box-shadow: var(--shadow-orb);
     }
   }
