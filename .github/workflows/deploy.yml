@@ -40,6 +40,10 @@ jobs:
       - run: npm ci
       - run: npx quartz plugin install
       - run: npx quartz build
+      # Files that must be served from the site root exactly as they are (for
+      # example Google's site-verification file). Quartz drops the .html
+      # extension from files in content/, so they are copied in here instead.
+      - run: cp -R site-root/. public/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
