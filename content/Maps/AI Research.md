@@ -2,11 +2,11 @@
 publish: true
 aliases:
   - AI
-created: 2026-11-25T11:13:11.956Z
-modified: 2026-11-26T04:56:37.632Z
-published: 2026-11-26T04:56:37.632Z
+created: "[[2026-10-02]]"
+modified: 2026-12-09T00:22:14.430Z
+published: 2026-12-09T00:22:14.430Z
 tags:
-  - map
+  - Map
 categories:
 dg-publish: true
 ---

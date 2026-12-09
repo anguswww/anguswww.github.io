@@ -3,10 +3,10 @@ publish: true
 permalink: index
 title: Home
 created: "[[2026-11-19]]"
-modified: 2026-12-07T12:00:49.873Z
-published: 2026-12-07T12:00:49.873Z
+modified: 2026-12-09T00:22:14.530Z
+published: 2026-12-09T00:22:14.530Z
 tags:
-  - map
+  - Map
 categories:
 dg-home: true
 dg-publish: true

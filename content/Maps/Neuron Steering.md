@@ -1,10 +1,10 @@
 ---
 publish: true
-created: 2026-12-02T03:45:20.843Z
-modified: 2026-12-06T00:59:44.709Z
-published: 2026-12-06T00:59:44.709Z
+created: "[[2026-12-02]]"
+modified: 2026-12-09T00:22:14.470Z
+published: 2026-12-09T00:22:14.470Z
 tags:
-  - map
+  - Map
 categories:
   - "[[Projects]]"
   - "[[AI Research|AI]]"

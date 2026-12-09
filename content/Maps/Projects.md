@@ -1,10 +1,10 @@
 ---
 publish: true
-created: 2026-11-25T11:13:11.973Z
-modified: 2026-12-06T00:59:44.707Z
-published: 2026-12-06T00:59:44.707Z
+created: "[[2026-11-25]]"
+modified: 2026-12-09T00:22:14.512Z
+published: 2026-12-09T00:22:14.512Z
 tags:
-  - map
+  - Map
 categories:
 dg-publish: true
 ---
