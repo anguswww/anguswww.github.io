@@ -1,0 +1,6 @@
+# Every crawler may fetch every page.
+User-agent: *
+Disallow:
+
+# Quartz builds this on every deploy; it lists the home page and every post.
+Sitemap: https://anguswww.github.io/sitemap.xml
