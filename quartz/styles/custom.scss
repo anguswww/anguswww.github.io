@@ -16,7 +16,7 @@
 //      hue, and that hue follows the page everywhere it appears:
 //         #outline → ember        rough, needs work
 //         #draft → sun            in progress
-//         #semi-polished → leaf   nearly there
+//         #semi-polished → leaf   nearly there (a leafy stem)
 //         #polished → aqua        settled
 //      Pages without a status are silver. Violet marks maps of content (#map
 //      notes, and Home), drawn as rounded squares, not circles.
@@ -169,7 +169,7 @@ $status-hue: (
   polished: aqua,
 );
 
-// The garden: a note grows from seed to sprout to leaf to bloom. A map is a
+// The garden: a note grows from seed to sprout to leafy stem to bloom. A map is a
 // compass rose. s is the silhouette (filled with the gel), d is detail drawn
 // over it, dot is a pale inset.
 $garden: (
@@ -184,8 +184,8 @@ $garden: (
     dot: "",
   ),
   semi-polished: (
-    s: "<path d='M12 1.8C19.5 6 19.5 18 12 22.2C4.5 18 4.5 6 12 1.8Z' transform='rotate(35 12 12)'/>",
-    d: "<path d='M12 6V20' transform='rotate(35 12 12)'/>",
+    s: "<rect x='11' y='8' width='2' height='14' rx='1'/><path d='M12 18.5C12 15 9.5 13 4.2 13C4.2 16.5 7.3 18.5 12 18.5Z'/><path d='M12 15.5C12 12 14.5 10 19.8 10C19.8 13.5 16.7 15.5 12 15.5Z'/><path d='M12 12C12 9 10 7.2 5.8 7.2C5.8 10.2 8.3 12 12 12Z'/><path d='M12 9C9.7 7.2 9.7 3.8 12 1.5C14.3 3.8 14.3 7.2 12 9Z'/>",
+    d: "",
     dot: "",
   ),
   polished: (
