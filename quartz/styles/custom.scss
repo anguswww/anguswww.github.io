@@ -1182,6 +1182,11 @@ a.internal.tag-link[href$="/map" i],
 ul.tags a.internal.category-chip {
   @include map-chip;
 }
+// Quartz lowercases tag names when it renders them, whatever the note says;
+// show the map tag capitalised, as the status tags are.
+a.internal.tag-link[href$="/map" i] {
+  text-transform: capitalize;
+}
 
 // Category chips sit with the status chip, ahead of topic tags.
 ul.tags li:has(> a.category-chip) {
