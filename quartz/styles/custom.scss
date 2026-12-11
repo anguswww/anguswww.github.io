@@ -112,32 +112,33 @@
 }
 
 :root[saved-theme="dark"] {
-  --sky-top: #071624;
-  --sky-bottom: #0d2a3f;
-  --glow: rgba(64, 190, 255, 0.16);
-  --surface: #10293b;
-  --glass: rgba(255, 255, 255, 0.07);
-  --glass-strong: rgba(20, 50, 72, 0.92);
-  --glass-edge: rgba(140, 200, 240, 0.24);
+  // Charcoal: a soft near-black with aqua as the only colour.
+  --sky-top: #111417;
+  --sky-bottom: #1a1e23;
+  --glow: rgba(64, 190, 255, 0.11);
+  --surface: #1f242a;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(31, 36, 42, 0.94);
+  --glass-edge: rgba(150, 200, 235, 0.2);
   --glass-shine: rgba(255, 255, 255, 0.16);
   --well: rgba(0, 0, 0, 0.28);
-  --rule: #1f4259;
-  --control-edge: #6fa3c6;
+  --rule: #2e353d;
+  --control-edge: #6b7d8e;
   --focus: #a8e4ff;
-  --ink: #eaf6fd;
-  --ink-muted: #a9c6da;
+  --ink: #f1f5f8;
+  --ink-muted: #a8b4c0;
   --shine-hi: rgba(255, 255, 255, 0.6);
   --shine-lo: rgba(255, 255, 255, 0.06);
-  --silver-top: #36566d;
-  --silver-bottom: #1c3a50;
+  --silver-top: #363e47;
+  --silver-bottom: #22282e;
   --select-top: rgba(92, 198, 248, 0.24);
   --select-bottom: rgba(92, 198, 248, 0.12);
   --select-edge: rgba(92, 198, 248, 0.5);
-  --screen-top: #0e2434;
-  --screen-bottom: #06121c;
-  --screen-edge: #24465e;
+  --screen-top: #1a1f24;
+  --screen-bottom: #0d1013;
+  --screen-edge: #2e363e;
 
-  --aqua-ink: #7fd0ff;
+  --aqua-ink: #72d2ff;
   --leaf-ink: #8fe04e;
   --sun-ink: #ffcf5c;
   --ember-ink: #ff9b80;

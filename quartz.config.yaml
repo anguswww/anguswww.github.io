@@ -49,14 +49,14 @@ configuration:
         highlight: "#eaf7ff"
         textHighlight: "#ffd05273"
       darkMode:
-        light: "#0d2a3f"
-        lightgray: "#1f4259"
-        gray: "#6fa3c6"
-        darkgray: "#eaf6fd"
+        light: "#1a1e23"
+        lightgray: "#2e353d"
+        gray: "#6b7d8e"
+        darkgray: "#f1f5f8"
         dark: "#ffffff"
-        secondary: "#7fd0ff"
-        tertiary: "#5cc6f8"
-        highlight: "#143a55"
+        secondary: "#5cc6f8"
+        tertiary: "#3fb4ee"
+        highlight: "#1b3144"
         textHighlight: "#ffd05255"
   links:
     markdownLinkResolution: shortest
