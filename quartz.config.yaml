@@ -20,17 +20,17 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      # Red Hat Display for titles, headings and the interface; Literata for
-      # the note body.
+      # Geist for titles, headings and the interface; Source Serif 4 for the
+      # note body.
       title:
-        name: Red Hat Display
+        name: Geist
         weights: [600]
       header:
-        name: Red Hat Display
+        name: Geist
         weights: [400, 500, 600, 700]
         includeItalic: false
       body:
-        name: Literata
+        name: Source Serif 4
         weights: [400, 600, 700]
         includeItalic: true
       code:
