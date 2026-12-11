@@ -21,6 +21,10 @@ export type FontSpecification =
       name: string
       weights?: number[]
       includeItalic?: boolean
+      // For a variable font: a weight range such as "200..900" (requested in
+      // place of weights) and an optical-size range such as "8..60".
+      weightRange?: string
+      opticalSize?: string
     }
 
 export interface Theme {
@@ -65,6 +69,16 @@ function formatFontSpecification(
   const features: string[] = []
   if (italic) {
     features.push("ital")
+  }
+
+  // A variable font asks for its axes as ranges, in Google's axis order
+  // (ital, opsz, wght), one tuple per style.
+  if (spec.weightRange || spec.opticalSize) {
+    const axes = [spec.opticalSize, spec.weightRange ?? weights.join(";")]
+    const names = [spec.opticalSize ? "opsz" : null, "wght"].filter(Boolean)
+    const tuple = axes.filter(Boolean).join(",")
+    const tuples = italic ? `0,${tuple};1,${tuple}` : tuple
+    return `${spec.name}:${[...features, ...names].join(",")}@${tuples}`
   }
 
   if (weights.length > 1) {

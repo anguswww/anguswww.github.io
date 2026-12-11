@@ -20,18 +20,19 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      # Geist for titles, headings and the interface; Source Serif 4 for the
-      # note body.
+      # Red Hat Display for titles, headings and the interface; Source Serif 4
+      # for the note body.
       title:
-        name: Geist
+        name: Red Hat Display
         weights: [600]
       header:
-        name: Geist
+        name: Red Hat Display
         weights: [400, 500, 600, 700]
         includeItalic: false
       body:
         name: Source Serif 4
-        weights: [400, 600, 700]
+        weightRange: "300..800"
+        opticalSize: "8..60"
         includeItalic: true
       code:
         name: Inconsolata
@@ -161,6 +162,10 @@ plugins:
     order: 92
   - source: "@quartz-community/quartz-fonts"
     enabled: true
+    # The page head already loads the fonts from Google (with Source Serif's
+    # optical sizes), so this plugin only sets the font variables.
+    options:
+      fontOrigin: none
   - source: "@quartz-themes/core"
     enabled: false
     options:

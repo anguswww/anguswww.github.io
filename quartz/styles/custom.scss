@@ -921,7 +921,11 @@ h1.article-title {
 
 article {
   font-family: var(--bodyFont);
-  font-size: 1.0625rem;
+  // Source Serif 4 is variable: a touch above regular weight, with the
+  // browser picking the sturdier text optical size for this size.
+  font-size: 1.125rem;
+  font-weight: 450;
+  font-optical-sizing: auto;
   line-height: 1.65;
   color: var(--ink);
 
