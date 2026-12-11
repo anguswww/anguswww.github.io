@@ -922,11 +922,17 @@ h1.article-title {
 
 article {
   font-family: var(--bodyFont);
-  // Source Serif 4 is variable: a touch above regular weight, with the
-  // browser picking the sturdier text optical size for this size.
+  // Source Serif 4 is variable. Left to itself the browser picks the optical
+  // size from the font size, and at 18px that cut has hairline strokes that
+  // break up on screens. Pinning the small-text cut (opsz 12) keeps the thin
+  // parts of letters sturdy; the weight sits a touch above regular. Grayscale
+  // smoothing on Macs thins text further, so the article opts out of it.
   font-size: 1.125rem;
   font-weight: 450;
-  font-optical-sizing: auto;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 12;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
   line-height: 1.65;
   color: var(--ink);
 
