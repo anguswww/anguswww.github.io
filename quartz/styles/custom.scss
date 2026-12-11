@@ -436,10 +436,11 @@ $row-pad: 0.7rem;
     padding-right: 2.5rem;
   }
 
-  // a pane of glass down the left edge of the window
+  // a pane of glass down the left edge of the window. The glass itself is the
+  // ::before (see below), so it can frost what's behind it: a backdrop-filter
+  // on the panel would trap the search overlay, which is fixed inside it.
   .page > #quartz-body .sidebar.left {
-    background: var(--glass);
-    box-shadow: inset -1px 0 0 var(--glass-edge);
+    background: none;
     padding: 1.5rem 0 1.75rem $side-inset;
 
     & > :not(.explorer) {
@@ -457,14 +458,20 @@ $row-pad: 0.7rem;
       }
     }
 
+    // runs on past the panel to the window's left edge
     &::before {
       content: "";
       position: absolute;
+      z-index: -1;
       top: 0;
       bottom: 0;
-      right: 100%;
-      width: 100vw;
+      right: 0;
+      left: -100vw;
       background: var(--glass);
+      box-shadow: inset -1px 0 0 var(--glass-edge);
+      -webkit-backdrop-filter: blur(20px) saturate(1.5);
+      backdrop-filter: blur(20px) saturate(1.5);
+      pointer-events: none;
     }
 
     // the current page's orb at the foot of the panel
@@ -2423,4 +2430,89 @@ $column-pad: max(3rem, calc((100% - #{$measure}) / 2));
 :root {
   accent-color: var(--aqua-500);
   scrollbar-color: color-mix(in srgb, var(--control-edge) 55%, transparent) transparent;
+}
+
+// ── Real glass ──────────────────────────────────────────────────────────────
+// Glass only reads as glass when something sits behind it. A few soft bubbles
+// float on the sky (fixed to the window, so they drift past as you read), and
+// every glass surface frosts them: the panels, cards, callouts, quotes, the
+// phone menu and the search overlay. Readers who ask for less transparency get
+// solid panels and no bubbles.
+
+@function bubble($r, $x, $y) {
+  @return radial-gradient(
+      circle $r at $x $y,
+      var(--bubble-fill) 0 58%,
+      var(--bubble-rim) 90%,
+      transparent 100%
+    )
+    fixed;
+}
+
+:root {
+  --bubble-fill: rgba(255, 255, 255, 0.22);
+  --bubble-rim: rgba(255, 255, 255, 0.85);
+}
+:root[saved-theme="dark"] {
+  --bubble-fill: rgba(92, 198, 248, 0.05);
+  --bubble-rim: rgba(127, 208, 255, 0.26);
+}
+
+body {
+  background:
+    bubble(64px, 8%, 18%),
+    bubble(26px, 21%, 72%),
+    bubble(90px, 94%, 64%),
+    bubble(38px, 78%, 14%),
+    bubble(18px, 60%, 88%),
+    bubble(48px, 36%, 40%),
+    bubble(14px, 88%, 36%),
+    radial-gradient(70% 90% at 88% -20%, var(--glow), transparent 70%) fixed,
+    linear-gradient(180deg, var(--sky-top), var(--sky-bottom)) fixed;
+}
+
+@mixin frost($blur: 14px) {
+  -webkit-backdrop-filter: blur($blur) saturate(1.4);
+  backdrop-filter: blur($blur) saturate(1.4);
+}
+
+// cards in the text: callouts, quotes and transclusions, diagrams
+.callout,
+article blockquote:not(.callout),
+article pre:has(> code.mermaid) {
+  @include frost;
+}
+
+// search: a thicker frost over the page, and the field itself on glass
+.search > .search-container {
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+
+  & > .search-space {
+    @include frost(20px);
+  }
+}
+
+// the phone menu: a frosted sheet over the sky instead of a flat page
+@media all and ($mobile) {
+  .explorer .explorer-content {
+    background: color-mix(in srgb, var(--sky-top) 74%, transparent) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[saved-theme="dark"] {
+    --glass: var(--glass-strong);
+    --bubble-fill: transparent;
+    --bubble-rim: transparent;
+  }
+  .page > #quartz-body .sidebar.left::before {
+    background: var(--glass-strong);
+  }
+  .explorer .explorer-content {
+    background: var(--sky-bottom) !important;
+  }
 }
