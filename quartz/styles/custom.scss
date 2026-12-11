@@ -2239,9 +2239,188 @@ $column-pad: max(3rem, calc((100% - #{$measure}) / 2));
   }
 }
 
-// Phone: the header row sits straight on the sky, with no band of its own.
+// Phone: the header row sits straight on the sky while the page is at the top.
+// The row is sticky, so once the page scrolls a pane of glass fades in behind
+// it; without one, the text slid under the wordmark and the buttons and both
+// became unreadable. The glass is a ::before, not the panel itself: a
+// backdrop-filter on the panel would trap the explorer's fixed drawer and the
+// search overlay inside it.
 @media all and ($mobile) {
   .page > #quartz-body .sidebar.left {
     background: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 calc(50% - 50vw);
+      border-bottom: 1px solid var(--glass-edge);
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--sky-top) 82%, transparent),
+        color-mix(in srgb, var(--sky-top) 68%, transparent)
+      );
+      box-shadow:
+        inset 0 1px 0 var(--glass-shine),
+        0 6px 18px rgba(10, 60, 100, 0.14);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      backdrop-filter: blur(18px) saturate(1.6);
+      pointer-events: none;
+    }
   }
+
+  // Where the browser can tie an animation to scrolling, the glass is clear
+  // at the top of the page and fully in by 4rem down.
+  @supports (animation-timeline: scroll()) {
+    .page > #quartz-body .sidebar.left::before {
+      animation: aero-header-glass auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 4rem;
+    }
+  }
+}
+
+@keyframes aero-header-glass {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// ── Modern touches ──────────────────────────────────────────────────────────
+// Things a 2008 Aero page could not do, so the look reads as a choice rather
+// than an old site. Each one falls back to the plain look where unsupported.
+
+// Wide gamut: on a Display P3 screen the gels take the same hues a little
+// richer than sRGB allows (chroma up about 12%, lightness unchanged), and the
+// glows lean on P3 aqua. Inks and edges stay as they are, so contrast holds.
+@media (color-gamut: p3) {
+  :root {
+    --aqua-300: oklch(88.7% 0.076 227.5);
+    --aqua-400: oklch(78.4% 0.135 231.6);
+    --aqua-500: oklch(68.2% 0.16 237.6);
+    --leaf-300: oklch(91.7% 0.138 128.5);
+    --leaf-400: oklch(81.8% 0.213 132.2);
+    --leaf-500: oklch(69.7% 0.226 137);
+    --sun-300: oklch(93.8% 0.099 93);
+    --sun-400: oklch(87.6% 0.167 88.1);
+    --sun-500: oklch(82.4% 0.187 78.6);
+    --ember-300: oklch(87.9% 0.074 38.2);
+    --ember-400: oklch(78.4% 0.144 36.8);
+    --ember-500: oklch(71.8% 0.2 35.2);
+    --violet-300: oklch(89.1% 0.064 300.8);
+    --violet-400: oklch(77.9% 0.126 300.9);
+    --violet-500: oklch(68.5% 0.168 297.5);
+    --shadow-glow: 0 0 0 1px oklch(78% 0.16 232 / 0.45), 0 4px 16px oklch(68% 0.2 238 / 0.42);
+  }
+  :root[saved-theme="dark"] {
+    --glow: oklch(76% 0.17 234 / 0.2);
+    --shadow-glow: 0 0 0 1px oklch(80% 0.16 232 / 0.55), 0 4px 20px oklch(70% 0.2 238 / 0.55);
+  }
+}
+
+// Reading progress: a gel bar along the top edge, in the page's own status
+// hue (silver when it has none), filled by scrolling. Pure CSS: no script
+// listens to scroll. Hidden while the explorer drawer or search is open.
+@supports (animation-timeline: scroll()) {
+  body:not([data-slug="index"])::after {
+    content: "";
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    transform-origin: 0 50%;
+    border-bottom: 1px solid var(--g-700);
+    background:
+      linear-gradient(180deg, var(--shine-hi), var(--shine-lo)) top / 100% 50% no-repeat,
+      linear-gradient(180deg, var(--g-400), var(--g-500));
+    box-shadow: 0 0 8px color-mix(in srgb, var(--g-400) 60%, transparent);
+    pointer-events: none;
+    animation: aero-progress auto linear both;
+    animation-timeline: scroll(root block);
+  }
+  body:has(.search-container.active, #quartz-body.lock-scroll)::after {
+    display: none;
+  }
+}
+
+@keyframes aero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+// Page morphs: moving between notes runs inside a view transition (see
+// spa.inline.ts). The reading column lifts out and the next one settles in
+// through frosted glass; the panels around it hold still.
+.page > #quartz-body .center {
+  view-transition-name: aero-page;
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.22s;
+}
+
+::view-transition-old(aero-page) {
+  animation: aero-page-out 0.16s ease-in both;
+}
+
+::view-transition-new(aero-page) {
+  animation: aero-page-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes aero-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes aero-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(8px);
+  }
+}
+
+// Shortcut hint: the search field shows its key, ⌘K on Apple devices and
+// Ctrl K elsewhere (spa.inline.ts marks the platform on <html>). Only with a
+// mouse or trackpad, and not on the phone layout, where search is just an icon.
+@media (hover: hover) and (pointer: fine) {
+  @media all and not ($mobile) {
+    .search > .search-button::after {
+      content: "Ctrl K";
+      margin-left: auto;
+      margin-right: 0.45rem;
+      padding: 0.05rem 0.4rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--glass-edge);
+      background: linear-gradient(180deg, var(--silver-top), var(--silver-bottom));
+      box-shadow: inset 0 1px 0 var(--glass-shine);
+      color: var(--ink-muted);
+      font-family: var(--uiFont);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    html[data-platform="apple"] .search > .search-button::after {
+      content: "⌘K";
+    }
+  }
+}
+
+// Native controls and scrollbars take the Aero aqua instead of system grey.
+:root {
+  accent-color: var(--aqua-500);
+  scrollbar-color: color-mix(in srgb, var(--control-edge) 55%, transparent) transparent;
 }

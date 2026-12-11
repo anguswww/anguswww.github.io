@@ -2,6 +2,17 @@ import micromorph from "micromorph"
 import { FullSlug, RelativeURL, getFullSlug, normalizeRelativeURLs } from "../../util/path"
 import { fetchCanonical, holdScroll } from "./util"
 
+// Which shortcut the search field's hint shows: ⌘K on Apple devices, Ctrl K elsewhere
+// (custom.scss reads this). <html> survives page swaps, so once is enough.
+{
+  const platform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ??
+    navigator.platform
+  document.documentElement.dataset.platform = /mac|iphone|ipad|ipod/i.test(platform)
+    ? "apple"
+    : "other"
+}
+
 // adapted from `micromorph`
 // https://github.com/natemoo-re/micromorph
 const NODE_TYPE_ELEMENT = 1
@@ -148,16 +159,28 @@ async function _navigate(url: URL, isBack: boolean = false) {
   announcer.dataset.persist = ""
   html.body.appendChild(announcer)
 
-  document.querySelector(".navigation-progress")?.remove()
-  micromorph(document.body, html.body)
+  // Swap the page in, inside a view transition where the browser has them, so the
+  // reading column morphs to the next note (see "Page morphs" in custom.scss).
+  // Skipped when the reader asked for reduced motion.
+  const swap = (scrollBehavior: ScrollBehavior) => {
+    document.querySelector(".navigation-progress")?.remove()
+    micromorph(document.body, html.body)
 
-  // scroll into place and add history
-  if (!isBack) {
-    if (url.hash) {
-      scrollToHash(url.hash)
-    } else {
-      window.scrollTo({ top: 0 })
+    // scroll into place and add history
+    if (!isBack) {
+      if (url.hash) {
+        scrollToHash(url.hash)
+      } else {
+        window.scrollTo({ top: 0, behavior: scrollBehavior })
+      }
     }
+  }
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  if (typeof document.startViewTransition === "function" && !reduceMotion) {
+    // the morph stands in for the smooth scroll back to the top
+    await document.startViewTransition(() => swap("instant")).updateCallbackDone
+  } else {
+    swap("auto")
   }
 
   // now, patch head, re-executing scripts
