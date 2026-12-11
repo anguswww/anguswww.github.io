@@ -2239,9 +2239,52 @@ $column-pad: max(3rem, calc((100% - #{$measure}) / 2));
   }
 }
 
-// Phone: the header row sits straight on the sky, with no band of its own.
+// Phone: the header row sits straight on the sky while the page is at the top.
+// The row is sticky, so once the page scrolls a pane of glass fades in behind
+// it; without one, the text slid under the wordmark and the buttons and both
+// became unreadable. The glass is a ::before, not the panel itself: a
+// backdrop-filter on the panel would trap the explorer's fixed drawer and the
+// search overlay inside it.
 @media all and ($mobile) {
   .page > #quartz-body .sidebar.left {
     background: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 calc(50% - 50vw);
+      border-bottom: 1px solid var(--glass-edge);
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--sky-top) 82%, transparent),
+        color-mix(in srgb, var(--sky-top) 68%, transparent)
+      );
+      box-shadow:
+        inset 0 1px 0 var(--glass-shine),
+        0 6px 18px rgba(10, 60, 100, 0.14);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      backdrop-filter: blur(18px) saturate(1.6);
+      pointer-events: none;
+    }
+  }
+
+  // Where the browser can tie an animation to scrolling, the glass is clear
+  // at the top of the page and fully in by 4rem down.
+  @supports (animation-timeline: scroll()) {
+    .page > #quartz-body .sidebar.left::before {
+      animation: aero-header-glass auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 4rem;
+    }
+  }
+}
+
+@keyframes aero-header-glass {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
